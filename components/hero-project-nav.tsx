@@ -27,20 +27,20 @@ const PROJECTS = [
   {
     href: "#runa",
     label: "Runa",
-    src: "/images/tripothon-winner-runa.webp",
-    alt: "Runa winning Best Game at Tripothon S1 in São Paulo.",
+    src: "/images/runa-game-cover.webp",
+    alt: "Runa gameplay: the hero walking through the 3D city.",
   },
   {
     href: "#agentic-city",
     label: "Agentic City",
-    src: "/images/agentic-city-scene.webp",
-    alt: "A neon city scene from Agentic City.",
+    src: "/images/agentic-city-3d-cover.webp",
+    alt: "Agentic City in 3D mode: a low-poly city where each robot is an AI agent.",
   },
   {
     href: "#argentina-dev",
     label: "Argentina.dev",
-    src: "/images/tren-solar-mentor-pass.webp",
-    alt: "Boarding-pass card for Cursor Hackathon Jujuy on the Tren Solar de la Quebrada.",
+    src: "/images/argentina-dev-logo.webp",
+    alt: "Argentina.dev logo on a blue sky with clouds.",
   },
 ] as const
 
@@ -163,7 +163,7 @@ export function HeroProjectNav() {
   }
 
   return (
-    <div ref={wrapRef} className="mt-12 md:mt-16">
+    <div ref={wrapRef} className="mt-2 md:mt-4">
       <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-white text-on-terrain">Explore projects</h2>
       <p className="text-slate-100 text-sm md:text-base font-medium text-center mb-5 max-w-xl mx-auto text-on-terrain">
         {motionOn

@@ -151,15 +151,66 @@ html {
   font-family: var(--font-nata-sans), "Nata Sans", system-ui, sans-serif;
 }
 
-/* Always-on fallback so the page has a visible background even before / without WebGL. */
-.site-bg-fallback {
+/* Argentina.dev sky: daylight gradient with clouds drifting left to right. */
+.sky {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(1100px 760px at 88% -8%, rgba(116, 172, 223, 0.22), transparent 60%),
-    #0c1220;
+  background: linear-gradient(#2c9fd8, #7dc2ec 70%, #9ccff0);
+}
+.sky-cloud {
+  position: absolute;
+  left: 0;
+  max-width: none;
+  height: auto;
+  animation: sky-drift var(--sky-t) linear infinite;
+  animation-delay: var(--sky-d);
+  will-change: transform;
+}
+@keyframes sky-drift {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+.sky-cloud-1 { top: -4%; width: min(70vw, 1000px); --sky-t: 190s; --sky-d: -70s; }
+.sky-cloud-2 { top: 54%; width: min(46vw, 600px); --sky-t: 150s; --sky-d: -18s; }
+.sky-cloud-3 { top: 20%; width: min(30vw, 370px); --sky-t: 120s; --sky-d: -92s; opacity: 0.9; }
+.sky-cloud-4 { top: 70%; width: min(48vw, 600px); --sky-t: 170s; --sky-d: -120s; }
+.sky-cloud-5 { top: 38%; width: min(24vw, 310px); --sky-t: 135s; --sky-d: -50s; opacity: 0.85; }
+.sky-cloud-6 { top: 84%; width: min(34vw, 370px); --sky-t: 110s; --sky-d: -30s; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) {
+  .sky-cloud { animation: none; }
+  .sky-cloud-1 { left: -6%; }
+  .sky-cloud-2 { left: -8%; }
+  .sky-cloud-3 { left: 62%; }
+  .sky-cloud-4 { left: 58%; }
+  .sky-cloud-5 { left: 80%; }
+  .sky-cloud-6 { left: 22%; }
+}
+
+/* The hero sits on the sky; a short dusk at its foot leads into the night sections. */
+.hero-sky {
+  position: relative;
+}
+.hero-sky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 97px;
+  background: linear-gradient(rgba(12, 18, 32, 0), #0c1220);
+  pointer-events: none;
+}
+.text-on-sky {
+  text-shadow:
+    0 1px 2px rgba(13, 60, 100, 0.35),
+    0 2px 22px rgba(13, 78, 128, 0.5);
 }
 
 /* Panels are flat: night-blue fill and a hairline, no blur, no glow. */
@@ -200,17 +251,6 @@ html {
   animation: marquee 30s linear infinite;
 }
 
-
-/* Soft darkening so type stays readable over the animated terrain. */
-.site-readability-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(12, 18, 32, 0.42) 0%, rgba(12, 18, 32, 0.12) 28%, transparent 52%),
-    radial-gradient(900px 700px at 16% 28%, rgba(12, 18, 32, 0.58), transparent 72%);
-}
 
 .text-on-terrain {
   text-shadow:

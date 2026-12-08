@@ -12,7 +12,7 @@ const HeroProjectNav = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="mt-12 md:mt-16">
+      <div className="mt-2 md:mt-4">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-2">Explore projects</h2>
         <p className="text-slate-100 text-sm md:text-base font-medium text-center mb-5 text-on-terrain">
           Open a project to read the full story in one place.
@@ -60,7 +60,9 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section id="top" className="container mx-auto px-4 py-10 md:py-16">
+    <>
+    <section id="top" className="hero-sky">
+      <div className="container mx-auto px-4 pt-10 pb-24 md:pt-16 md:pb-32">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
         <motion.div
           className="relative space-y-6"
@@ -68,13 +70,13 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-[44px] leading-[44px] md:text-[76px] font-extrabold md:leading-[72px] text-white tracking-[-0.03em] text-on-terrain">
+          <h1 className="text-[44px] leading-[44px] md:text-[76px] font-extrabold md:leading-[72px] text-white tracking-[-0.03em] text-on-sky">
             I build products, analyze{" "}
             data and automate work with{" "}
             AI.
           </h1>
 
-          <p className="text-slate-100 text-[16px] md:text-[18px] font-medium leading-[28px] md:leading-[30px] max-w-xl text-on-terrain">
+          <p className="text-[#0C1220] text-[16px] md:text-[18px] font-medium leading-[28px] md:leading-[30px] max-w-xl">
             I&apos;m Leonardo Cagliero, from Salta, Argentina. I founded Cosmos Pay and Argentina.dev. About 5 years of
             work experience in finance, payments and logistics. Open to junior Product, Data Analyst and AI Automation
             roles. Remote, LatAm or global.
@@ -87,7 +89,7 @@ export function HeroSection() {
                 className={`text-sm px-3 py-1.5 rounded-[8px] border ${
                   index === 0
                     ? "bg-[#F5C451] border-[#F5C451] text-[#0C1220] font-semibold"
-                    : "bg-[#0C1220]/60 border-[#26324C] text-[#B3C1D5]"
+                    : "bg-[#0C1220] border-[#0C1220] text-[#E8F0F9]"
                 }`}
               >
                 {item}
@@ -108,7 +110,7 @@ export function HeroSection() {
             <Button
               asChild
               variant="outline"
-              className="bg-transparent border border-[#26324C] text-white hover:border-[#74ACDF] hover:bg-transparent hover:text-white rounded-[10px] py-5 px-8 md:py-[22px] md:px-[48px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
+              className="bg-[#0C1220] border border-[#0C1220] text-white hover:bg-[#1A2740] hover:border-[#1A2740] hover:text-white rounded-[10px] py-5 px-8 md:py-[22px] md:px-[48px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
             >
               <a href="#experience">
                 <Briefcase className="w-5 h-5" />
@@ -125,7 +127,7 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <div className="relative w-full max-w-md">
-            <div className="relative aspect-square bg-[#121A2C] border border-[#26324C] rounded-[14px] overflow-hidden">
+            <div className="relative aspect-square bg-[#121A2C] border border-white/60 rounded-[14px] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current}
@@ -166,7 +168,7 @@ export function HeroSection() {
                   aria-label={`Go to photo ${index + 1}`}
                   aria-current={index === current}
                   className={`h-3 rounded-full border border-white/30 transition-all ${
-                    index === current ? "w-8 bg-[#F5C451]" : "w-3 bg-white/70"
+                    index === current ? "w-8 bg-[#F5C451]" : "w-3 bg-white/80"
                   }`}
                 />
               ))}
@@ -174,10 +176,16 @@ export function HeroSection() {
           </div>
         </motion.div>
       </div>
-
-      <div className="max-w-7xl mx-auto">
-        <HeroProjectNav />
       </div>
     </section>
+
+    <div className="flow-root bg-[#0C1220]">
+      <div className="container mx-auto px-4 pb-10 md:pb-16">
+        <div className="max-w-7xl mx-auto">
+          <HeroProjectNav />
+        </div>
+      </div>
+    </div>
+    </>
   )
 }

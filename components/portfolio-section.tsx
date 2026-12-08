@@ -128,12 +128,12 @@ const projects: Project[] = [
     ],
     media: [
       {
-        src: "/images/tripothon-winner-runa.webp",
-        alt: "Runa winning Best Game at Tripothon S1 in São Paulo.",
-      },
-      {
         src: "/images/runa-3d-city-gameplay.webp",
         alt: "Runa 3D city gameplay.",
+      },
+      {
+        src: "/images/tripothon-winner-runa.webp",
+        alt: "Runa winning Best Game at Tripothon S1 in São Paulo.",
       },
       {
         src: "/images/runa-landing-tripothon.webp",
@@ -153,6 +153,12 @@ const projects: Project[] = [
     tagColor: "bg-[#F5C451]",
     href: "https://github.com/Bitcoindefi/agentic-city",
     links: [{ href: "https://github.com/Bitcoindefi/agentic-city", label: "View on GitHub" }],
+    media: [
+      {
+        src: "/images/agentic-city-3d.webp",
+        alt: "Agentic City in 3D mode: a low-poly city with five districts, robots for each AI agent and a live activity panel.",
+      },
+    ],
   },
   {
     id: "argentina-dev",
@@ -168,7 +174,12 @@ const projects: Project[] = [
     tags: ["Community", "Hackathons", "Argentina", "Developers"],
     bgColor: "bg-[#10B981]",
     tagColor: "bg-[#334155]",
+    logo: "/images/argentina-dev-sol.webp",
     media: [
+      {
+        src: "/images/argentina-dev-logo.webp",
+        alt: "Argentina.dev logo on a blue sky with clouds.",
+      },
       {
         src: "/images/tren-solar-mentor-pass.webp",
         alt: "Boarding-pass card for Cursor Hackathon Jujuy on the Tren Solar de la Quebrada. Passenger Leo Cagliero Shictong, role Mentor, 22 Nov 2026, Estación Volcán.",
