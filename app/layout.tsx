@@ -7,17 +7,11 @@ import localFont from "next/font/local"
 
 // Vendored so the production build does not depend on the Google Fonts API
 // (next/font/google failed on Vercel with a loader TypeError).
-const spaceGrotesk = localFont({
-  src: "./fonts/SpaceGrotesk-latin.woff2",
-  weight: "500 700",
-  variable: "--font-space-grotesk",
-  display: "swap",
-})
-
-const dmSans = localFont({
-  src: "./fonts/DMSans-latin.woff2",
-  weight: "400 600",
-  variable: "--font-dm-sans",
+// Nata Sans is the Argentina.dev typeface; the portfolio shares its design.
+const nataSans = localFont({
+  src: "./fonts/NataSans-latin.woff2",
+  weight: "100 900",
+  variable: "--font-nata-sans",
   display: "swap",
 })
 
@@ -53,8 +47,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-[#0a1020] scroll-smooth">
-      <body className={`${spaceGrotesk.variable} ${dmSans.variable} font-sans antialiased overflow-x-hidden`}>{children}</body>
+    <html lang="en" className="bg-[#0C1220] scroll-smooth">
+      <body className={`${nataSans.variable} font-sans antialiased overflow-x-hidden`}>{children}</body>
     </html>
   )
 }

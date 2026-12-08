@@ -47,7 +47,7 @@ const experiences: Experience[] = [
     title: "Logistics Analyst / Supervisor",
     company: "Food Packaging",
     description: "Distribution route control, logistics reporting, KPI analysis and process optimization.",
-    color: "bg-[#FFC224]",
+    color: "bg-[#F5C451]",
   },
   {
     period: "2022 - 2023",
@@ -80,7 +80,7 @@ export function ExperienceSection() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 md:mb-8 leading-[1.3] text-on-terrain">
-              Take a look at my <span className="bg-[#6366F1] text-white px-3 py-1 inline-block">experience</span>
+              Take a look at my experience
             </h2>
             <p className="text-gray-400 mb-6 leading-relaxed text-base md:text-lg">
               About 5 years of work experience in finance, payments and logistics, plus founding work in payments and
@@ -95,13 +95,13 @@ export function ExperienceSection() {
             {(showAll ? experiences : experiences.slice(0, 3)).map((exp, index) => (
               <motion.div
                 key={index}
-                className="card-frame rounded-3xl min-h-[220px] md:min-h-[240px] overflow-hidden"
+                className="card-frame rounded-[16px] min-h-[220px] md:min-h-[240px] overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
               >
-                <div className="card-glass rounded-[22px] h-full">
+                <div className="card-glass rounded-[14px] h-full">
                 <div className="flex items-center justify-between mb-4 md:mb-6 pt-6 md:pt-8 px-6 md:px-8">
                   <div className="text-base md:text-[22px] leading-tight md:leading-[34px] font-bold text-white">
                     {exp.period}
@@ -112,7 +112,7 @@ export function ExperienceSection() {
                     </div>
                   ) : (
                     <div
-                      className={`${exp.color} w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 shadow-lg flex items-center justify-center`}
+                      className="bg-[#1A2740] w-10 h-10 md:w-12 md:h-12 rounded-full border border-[#26324C] flex items-center justify-center"
                     >
                       <span className="text-white text-xs font-bold">{exp.company.slice(0, 2).toUpperCase()}</span>
                     </div>
@@ -125,14 +125,14 @@ export function ExperienceSection() {
                   <h3 className="text-xl md:text-[24px] leading-tight md:leading-[32px] font-bold text-white mb-1">
                     {exp.title}
                   </h3>
-                  <p className="text-[#2F81F7] font-bold mb-2">{exp.company}</p>
+                  <p className="text-[#74ACDF] font-bold mb-2">{exp.company}</p>
                   <p className="text-slate-300 text-base md:text-[18px] leading-relaxed md:leading-[28px]">
                     {exp.description}
                   </p>
                   {exp.href && (
                     <a
                       href={exp.href}
-                      className="inline-flex items-center gap-1 text-[#2F81F7] font-semibold mt-3 text-sm md:text-base"
+                      className="inline-flex items-center gap-1 text-[#74ACDF] font-semibold mt-3 text-sm md:text-base"
                     >
                       {exp.linkLabel ?? "See project"}
                     </a>
@@ -145,7 +145,7 @@ export function ExperienceSection() {
             <div className="flex justify-center mt-8">
               <button
                 onClick={() => setShowAll(!showAll)}
-                className="bg-white text-[#0a1020] hover:bg-[#FFC224] font-semibold px-8 py-3 rounded-full transition-all"
+                className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] font-semibold px-8 py-3 rounded-[10px] transition-all"
               >
                 {showAll ? "Show less" : "See full history"}
               </button>

@@ -17,9 +17,9 @@ export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <div className="sticky top-0 z-50 bg-transparent container mx-auto px-4 pt-3 pb-3 md:pt-4 md:pb-4">
-      <nav className="flex items-center justify-between card-glass rounded-xl px-4 md:px-5 py-3 max-w-4xl mx-auto">
-        <a href="/" className="text-lg md:text-xl font-bold leading-none flex-shrink-0 font-[family-name:var(--font-space-grotesk)] tracking-tight text-white">
+    <div className="sticky top-0 z-50 bg-[#0C1220] border-b border-[#26324C] px-4">
+      <nav className="flex items-center justify-between py-3 max-w-6xl mx-auto">
+        <a href="/" className="text-lg md:text-xl font-bold leading-none flex-shrink-0 font-extrabold tracking-tight text-white">
           Leonardo Cagliero
         </a>
 
@@ -28,7 +28,7 @@ export function Navigation() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[16px] font-bold leading-[20px] hover:opacity-70 transition-opacity"
+              className="text-[16px] font-normal leading-[20px] text-[#B3C1D5] hover:text-white transition-colors"
             >
               {link.label}
             </a>
@@ -44,7 +44,7 @@ export function Navigation() {
           </Button>
           <Button
             asChild
-            className="bg-white text-[#0a1020] hover:bg-[#FFC224] rounded-full px-5 h-12 min-w-[48px] flex-shrink-0"
+            className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] rounded-[10px] px-4 h-11 min-w-[44px] flex-shrink-0"
           >
             <a href="mailto:leocagli@gmail.com" aria-label="Email Leonardo">
               <Mail className="w-6 h-6" strokeWidth={2.5} />
@@ -55,7 +55,7 @@ export function Navigation() {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden mt-4 card-glass rounded-xl p-4 max-w-3xl mx-auto">
+        <div className="md:hidden border-t border-[#26324C] py-4 max-w-6xl mx-auto">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <a
