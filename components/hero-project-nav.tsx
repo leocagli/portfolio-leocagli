@@ -117,7 +117,8 @@ function Dots({ active, onPick }: { active: number; onPick: (i: number) => void 
 /**
  * Touch screens: a native scroll-snap row. The browser scrolls it on the
  * compositor, so it follows the finger and keeps its own momentum; script only
- * reads the position to light the matching dot.
+ * reads the position to light the matching dot. Spacers at both ends (half the
+ * row minus half a card) let the first and last card reach the centre at any width.
  */
 function ProjectSnap() {
   const rowRef = useRef<HTMLDivElement>(null)
@@ -165,7 +166,7 @@ function ProjectSnap() {
         ref={rowRef}
         role="group"
         aria-label="Project carousel"
-        className="relative flex gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-[11%] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-overflow-scrolling:touch]"
+        className="relative flex gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-overflow-scrolling:touch] before:content-[''] before:shrink-0 before:basis-[calc(50%_-_min(39%,170px)_-_0.75rem)] after:content-[''] after:shrink-0 after:basis-[calc(50%_-_min(39%,170px)_-_0.75rem)]"
       >
         {PROJECTS.map((project, i) => (
           <a
