@@ -88,7 +88,7 @@ html {
 
 @theme inline {
   --font-sans: var(--font-nata-sans), "Nata Sans", system-ui, sans-serif;
-  --font-display: var(--font-nata-sans), "Nata Sans", system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -139,16 +139,25 @@ html {
     scroll-behavior: smooth;
     background-color: #0c1220;
   }
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  /* Headings in Montserrat, the face of the Argentina.dev wordmark; body copy stays in Nata Sans. */
   h1, h2, h3, h4 {
-    font-family: var(--font-nata-sans), "Nata Sans", system-ui, sans-serif;
+    font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
   }
 }
 
 .font-display {
-  font-family: var(--font-nata-sans), "Nata Sans", system-ui, sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
 }
 
 /* Argentina.dev sky: daylight gradient with clouds drifting left to right. */

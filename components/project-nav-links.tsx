@@ -1,6 +1,8 @@
 export const PROJECT_LINKS = [
   { href: "#cosmos-pay", label: "Cosmos Pay" },
   { href: "#ba-protege-plus", label: "BA Protege Plus" },
+  { href: "#katsociety", label: "Katsociety" },
+  { href: "#space-tokens", label: "Space Tokens" },
   { href: "#medflow", label: "MedFlow" },
   { href: "#runa", label: "Runa" },
   { href: "#agentic-city", label: "Agentic City" },
