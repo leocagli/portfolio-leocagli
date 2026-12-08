@@ -108,7 +108,7 @@ export function HeroSection() {
             <Button
               asChild
               variant="outline"
-              className="bg-transparent border border-[#26324C] text-white hover:border-[#74ACDF] hover:bg-transparent rounded-[10px] py-5 px-8 md:py-[22px] md:px-[48px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
+              className="bg-transparent border border-[#26324C] text-white hover:border-[#74ACDF] hover:bg-transparent hover:text-white rounded-[10px] py-5 px-8 md:py-[22px] md:px-[48px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
             >
               <a href="#experience">
                 <Briefcase className="w-5 h-5" />
