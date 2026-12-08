@@ -38,7 +38,7 @@ const projects: Project[] = [
       "On 17 Sep 2026, with Cosmos Pay, I gave the kick-off of the SDF + BAF Buildathon, explained NearX Stellar Apex, and mentored SaltaDev and jujuy.dev with Emanuel Guzmán.",
     ],
     tags: ["Stellar", "USDT", "USDC", "Wallet", "LatAm"],
-    bgColor: "bg-[#2F81F7]",
+    bgColor: "bg-[#74ACDF]",
     tagColor: "bg-[#FF6B7A]",
     logo: "/logos/cosmos-icon.jpeg",
     href: "https://cosmospay.lat",
@@ -95,7 +95,7 @@ const projects: Project[] = [
     ],
     tags: ["Health", "NAVES IAE", "HSIL"],
     bgColor: "bg-[#8B5CF6]",
-    tagColor: "bg-[#FFC224]",
+    tagColor: "bg-[#F5C451]",
     logo: "/images/medflow-logo.webp",
     links: [
       {
@@ -119,7 +119,7 @@ const projects: Project[] = [
     ],
     tags: ["Game", "Tripo", "Tripothon", "RPG"],
     bgColor: "bg-[#334155]",
-    tagColor: "bg-[#2F81F7]",
+    tagColor: "bg-[#74ACDF]",
     logo: "/images/runa-project.jpeg",
     href: "https://playruna.vercel.app",
     links: [
@@ -150,7 +150,7 @@ const projects: Project[] = [
     ],
     tags: ["AI Agents", "Superteam", "Colosseum"],
     bgColor: "bg-[#6366F1]",
-    tagColor: "bg-[#FFC224]",
+    tagColor: "bg-[#F5C451]",
     href: "https://github.com/Bitcoindefi/agentic-city",
     links: [{ href: "https://github.com/Bitcoindefi/agentic-city", label: "View on GitHub" }],
   },
@@ -160,6 +160,7 @@ const projects: Project[] = [
     category: "Developer Community",
     paragraphs: [
       "Developer community I founded in Argentina. About 3,000 members in total, across Salta Dev, Jujuy Dev and Formosa Dev.",
+      "In December 2026 the site became a map of the network: 12 .dev communities and 14 allied communities, present in 14 of the 24 provinces. Upcoming events are read automatically from each community’s own site.",
       "On 22 Nov 2026 I was mentor and judge at Cursor Hackathon Jujuy on the Tren Solar de la Quebrada, departing Estación Volcán, organized with jujuy.dev / Argentina.dev, Cursor, SpaceXSI Community, Nodo and Argentina Space. 70 attendees.",
       "I organized Cabildo Tech in Jujuy, a tech event with 150 attendees. I also spoke there.",
       "At Puna Tech 2026 in Salta I organized the Arkiv Network hackathon track (Arkiv x Puna Tech). I also hosted the closing sunset event on 30 May 2026, with Cerveza Salta. The congress had more than 1,500 attendees, per press.",
@@ -212,7 +213,7 @@ export function PortfolioSection() {
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-3 text-on-terrain">
             Featured <br className="hidden md:block" />
-            <span className="bg-[#FFC224] text-black px-3 py-1 inline-block">projects</span>
+            projects
           </h2>
           <p className="text-slate-100 text-base md:text-lg font-medium max-w-2xl mx-auto text-on-terrain">
             Each project lives in one place, with its story, photos and links.
@@ -221,21 +222,21 @@ export function PortfolioSection() {
 
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           {projects.map((project, index) => (
-            <TiltCard key={project.id} className="h-full card-frame rounded-[32px]">
+            <TiltCard key={project.id} className="h-full card-frame rounded-[16px]">
             <motion.article
               id={project.id}
-              className="group card-glass rounded-[31px] overflow-hidden transition-shadow scroll-mt-28 h-full"
+              className="group card-glass rounded-[16px] overflow-hidden scroll-mt-28 h-full"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
             >
-              <div className={`${project.bgColor} p-6 md:p-8 relative min-h-[88px]`}>
-                <span className={`${project.tagColor} text-white text-xs font-semibold px-4 py-1.5 rounded-full`}>
+              <div className="bg-[#1A2740] border-b border-[#26324C] p-6 md:p-8 relative min-h-[88px]">
+                <span className="bg-[#F5C451] text-[#0C1220] text-xs font-semibold px-3 py-1.5 rounded-[8px]">
                   {project.category}
                 </span>
                 {project.logo && (
-                  <div className="absolute top-4 right-4 w-16 h-16 md:w-20 md:h-20 rounded-2xl border-[3px] border-white shadow-lg overflow-hidden bg-white">
+                  <div className="absolute top-4 right-4 w-16 h-16 md:w-20 md:h-20 rounded-[12px] border-[3px] border-white shadow-lg overflow-hidden bg-white">
                     <img src={project.logo} alt={`${project.title} logo`} className="w-full h-full object-cover" />
                   </div>
                 )}
@@ -310,7 +311,7 @@ export function PortfolioSection() {
         </div>
 
         <motion.div
-          className="card-glass rounded-[32px] p-8 md:p-10 mb-8"
+          className="card-glass rounded-[16px] p-8 md:p-10 mb-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -322,7 +323,7 @@ export function PortfolioSection() {
               href="https://github.com/Bitcoindefi"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-[#0a1020] font-semibold px-6 py-3 rounded-full hover:bg-[#FFC224] transition-colors self-start"
+              className="inline-flex items-center gap-2 bg-white text-[#0C1220] font-semibold px-6 py-3 rounded-full hover:bg-[#F5C451] transition-colors self-start"
             >
               <Github className="w-5 h-5" />
               See more on GitHub
@@ -338,7 +339,7 @@ export function PortfolioSection() {
                 className="flex items-center justify-between gap-2 bg-white/10 hover:bg-white/20 rounded-xl p-4 transition-colors"
               >
                 <span className="text-white text-sm font-semibold">{project.title}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FFC224] flex-shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-[#F5C451] flex-shrink-0" />
               </a>
             ))}
           </div>

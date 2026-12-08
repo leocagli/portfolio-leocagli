@@ -28,13 +28,13 @@ const awards: AwardItem[] = [
     title: "ETHGlobal Buenos Aires",
     description: "3rd place — Yellow Track with Previate · US$3k",
     icon: Trophy,
-    color: "bg-[#FFC224]",
+    color: "bg-[#F5C451]",
   },
   {
     title: "Stellar Give Hackathon",
     description: "1st place · US$2k",
     icon: Trophy,
-    color: "bg-[#2F81F7]",
+    color: "bg-[#74ACDF]",
   },
   {
     title: "Meridian Rio",
@@ -82,7 +82,7 @@ export function AwardsSection() {
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-3 text-on-terrain">
             Hackathons, grants &amp;{" "}
-            <span className="bg-[#FFC224] text-black px-3 py-1 inline-block">awards</span>
+            awards
           </h2>
         </motion.div>
 
@@ -90,16 +90,16 @@ export function AwardsSection() {
           {awards.map((award, index) => {
             const IconComponent = award.icon
             return (
-              <TiltCard key={award.title} className="h-full card-frame rounded-[24px]" max={7}>
+              <TiltCard key={award.title} className="h-full card-frame rounded-[14px]" max={7}>
               <motion.article
-                className="card-glass rounded-[23px] p-6 text-center h-full hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-shadow"
+                className="card-glass rounded-[14px] p-6 text-center h-full"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
               >
                 <div
-                  className={`w-16 h-16 ${award.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                  className="w-16 h-16 bg-[#1A2740] border border-[#26324C] rounded-[12px] flex items-center justify-center mx-auto mb-4"
                 >
                   <IconComponent className="w-8 h-8 text-black" />
                 </div>
@@ -117,7 +117,7 @@ export function AwardsSection() {
                     href={award.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1 mt-3 font-semibold text-[#2F81F7] text-sm"
+                    className="inline-flex items-center justify-center gap-1 mt-3 font-semibold text-[#74ACDF] text-sm"
                   >
                     {award.linkLabel ?? "View"}
                     <ArrowUpRight className="w-4 h-4" />

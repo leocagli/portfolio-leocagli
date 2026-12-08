@@ -45,7 +45,7 @@ export function MediaCarousel({ items }: { items: MediaSlide[] }) {
               type="button"
               aria-label="Previous media"
               onClick={() => setIndex((index - 1 + items.length) % items.length)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 border border-white/30 rounded-full p-1.5 hover:bg-[#FFC224]"
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 border border-white/30 rounded-full p-1.5 hover:bg-[#F5C451]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -53,7 +53,7 @@ export function MediaCarousel({ items }: { items: MediaSlide[] }) {
               type="button"
               aria-label="Next media"
               onClick={() => setIndex((index + 1) % items.length)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 border border-white/30 rounded-full p-1.5 hover:bg-[#FFC224]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 border border-white/30 rounded-full p-1.5 hover:bg-[#F5C451]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

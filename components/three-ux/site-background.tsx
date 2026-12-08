@@ -10,14 +10,14 @@ import * as THREE from "three"
 import { backgroundDpr } from "./env"
 
 const PALETTE = [
-  new THREE.Color("#2563eb"),
-  new THREE.Color("#4f46e5"),
-  new THREE.Color("#7c3aed"),
-  new THREE.Color("#0d9488"),
-  new THREE.Color("#0369a1"),
-  new THREE.Color("#db2777"),
-  new THREE.Color("#d97706"),
-  new THREE.Color("#1e3a8a"),
+  new THREE.Color("#2c5a8f"),
+  new THREE.Color("#23406b"),
+  new THREE.Color("#1a2f52"),
+  new THREE.Color("#3b78b5"),
+  new THREE.Color("#74acdf"),
+  new THREE.Color("#1e3a5f"),
+  new THREE.Color("#8a6d2a"),
+  new THREE.Color("#16233d"),
 ]
 
 const vertexShader = /* glsl */ `
@@ -234,7 +234,7 @@ export default function SiteBackground() {
         camera={{ position: [0, 0.6, 9], fov: 48, near: 0.1, far: 60 }}
         onCreated={({ gl }) => {
           gl.shadowMap.enabled = false
-          gl.setClearColor(0x0a1020, 1)
+          gl.setClearColor(0x0c1220, 1)
         }}
         className="!h-full !w-full"
       >

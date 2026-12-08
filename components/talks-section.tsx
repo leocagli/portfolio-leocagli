@@ -32,7 +32,7 @@ const talks: Talk[] = [
     title: "BNB Agent Studio Workshop",
     detail:
       "Gave the BNB Agent Studio Workshop at BNB Builder Session: Salta, organized by BNB Chain LatAm. Saturday 26th, starting at 11:30.",
-    color: "bg-[#FFC224]",
+    color: "bg-[#F5C451]",
     media: [
       {
         src: "/images/bnb-workshop-salta.webp",
@@ -44,7 +44,7 @@ const talks: Talk[] = [
     title: "Código Alerta — UCASAL",
     detail:
       "Taller N°2, “Fake news theory and information verification.” Extension project of UCASAL Facultad de Ciencias Jurídicas. Virtual, 8 Oct 2026. I spoke as Product Manager, Salta Dev.",
-    color: "bg-[#2F81F7]",
+    color: "bg-[#74ACDF]",
     media: [
       {
         src: "/images/codigo-alerta-ucasal-speaker.webp",
@@ -104,7 +104,7 @@ export function TalksSection() {
             transition={{ duration: 0.5 }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-3 text-on-terrain">
-              Talks &amp; <span className="bg-[#6366F1] text-white px-3 py-1 inline-block">workshops</span>
+              Talks &amp; workshops
             </h2>
             <p className="text-slate-100 text-base md:text-lg font-medium text-on-terrain">
               Mentoring, talks and workshops that are not tied to a single project.
@@ -113,15 +113,15 @@ export function TalksSection() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {talks.map((talk, index) => (
-              <TiltCard key={talk.title} className="h-full card-frame rounded-[32px]" max={5}>
+              <TiltCard key={talk.title} className="h-full card-frame rounded-[16px]" max={5}>
               <motion.article
-                className="card-glass rounded-[31px] overflow-hidden h-full hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-shadow"
+                className="card-glass rounded-[16px] overflow-hidden h-full"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
               >
-                <div className={`${talk.color} h-2`} />
+                <div className="bg-[#F5C451] h-[3px]" />
                 <div className="p-6 md:p-8">
                   <h3 className="text-xl md:text-2xl font-bold mb-2 text-white">{talk.title}</h3>
                   <p className="text-slate-300 font-medium leading-relaxed mb-4">{talk.detail}</p>
@@ -136,7 +136,7 @@ export function TalksSection() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#2F81F7] text-sm"
+                      className="inline-flex items-center gap-1 font-semibold text-[#74ACDF] text-sm"
                     >
                       {link.label}
                       <ArrowUpRight className="w-4 h-4" />

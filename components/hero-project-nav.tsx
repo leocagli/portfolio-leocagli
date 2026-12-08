@@ -64,7 +64,7 @@ function ProjectGrid() {
         <a
           key={project.href}
           href={project.href}
-          className="group card-glass rounded-2xl overflow-hidden hover:shadow-[0_16px_40px_rgba(0,0,0,0.4)] transition-shadow"
+          className="group card-glass rounded-[12px] overflow-hidden"
         >
           <img src={project.src} alt={project.alt} className="w-full h-28 md:h-32 object-cover object-center" />
           <p className="text-sm font-bold text-center py-2 px-2">{project.label}</p>
@@ -174,7 +174,7 @@ export function HeroProjectNav() {
       {motionOn ? (
         <div className="relative mb-5">
           <div
-            className="relative h-[250px] md:h-[320px] rounded-[24px] border border-white/15 bg-white/5 overflow-hidden touch-pan-y"
+            className="relative h-[250px] md:h-[320px] rounded-[14px] border border-white/15 bg-white/5 overflow-hidden touch-pan-y"
             onPointerMove={(e) => {
               onPointerMove(e)
               onPointerDrag(e)
@@ -222,7 +222,7 @@ export function HeroProjectNav() {
                           go(i)
                         }
                       }}
-                      className="absolute left-1/2 top-[46%] w-[190px] md:w-[250px] -ml-[95px] md:-ml-[125px] -mt-[70px] md:-mt-[88px] card-glass rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
+                      className="absolute left-1/2 top-[46%] w-[190px] md:w-[250px] -ml-[95px] md:-ml-[125px] -mt-[70px] md:-mt-[88px] card-glass rounded-[12px] overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
                       style={{
                         transform: `translate3d(${x}px, 0, ${z}px) rotateY(${rotY}deg) scale(${scale})`,
                         opacity,
@@ -269,7 +269,7 @@ export function HeroProjectNav() {
                 aria-current={wrapIndex(Math.round(target)) === i}
                 onClick={() => go(i)}
                 className={`h-2.5 rounded-full border border-white/30 transition-all ${
-                  wrapIndex(Math.round(target)) === i ? "w-7 bg-[#FFC224]" : "w-2.5 bg-white/70"
+                  wrapIndex(Math.round(target)) === i ? "w-7 bg-[#F5C451]" : "w-2.5 bg-white/70"
                 }`}
               />
             ))}

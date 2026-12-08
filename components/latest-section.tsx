@@ -22,6 +22,14 @@ const latest: LatestItem[] = [
     linkLabel: "See project",
   },
   {
+    date: "Dec 2026",
+    text: "Argentina.dev site relaunched: network map, community directory and automatic events.",
+    color: "bg-[#74ACDF]",
+    href: "https://argentinadev.vercel.app",
+    linkLabel: "Open the site",
+    external: true,
+  },
+  {
     date: "22 Nov 2026",
     text: "Mentor and judge at Cursor Hackathon Jujuy on the Tren Solar.",
     color: "bg-[#FF6B7A]",
@@ -59,14 +67,14 @@ const latest: LatestItem[] = [
   {
     date: "11 Oct 2026",
     text: "Runa won Best Game at Tripothon S1 in São Paulo (Demo Day).",
-    color: "bg-[#2F81F7]",
+    color: "bg-[#74ACDF]",
     href: "#runa",
     linkLabel: "See Runa",
   },
   {
     date: "8 Oct 2026",
     text: "Código Alerta workshop at UCASAL.",
-    color: "bg-[#2F81F7]",
+    color: "bg-[#74ACDF]",
     href: "#talks",
     linkLabel: "See talks",
   },
@@ -87,7 +95,7 @@ const latest: LatestItem[] = [
   {
     date: "17 Sep 2026",
     text: "SDF + BAF Buildathon kick-off with Cosmos Pay.",
-    color: "bg-[#2F81F7]",
+    color: "bg-[#74ACDF]",
     href: "#cosmos-pay",
     linkLabel: "See Cosmos Pay",
   },
@@ -113,7 +121,7 @@ export function LatestSection() {
             transition={{ duration: 0.5 }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-3 text-on-terrain">
-              <span className="bg-[#2F81F7] text-white px-3 py-1 inline-block">Latest</span>
+              Latest
             </h2>
             <p className="text-slate-100 text-base md:text-lg font-medium text-on-terrain">
               A short timeline. Open a project or talk to read the full story.
@@ -122,16 +130,16 @@ export function LatestSection() {
 
           <ol className="space-y-3">
             {latest.map((item, index) => (
-              <TiltCard as="li" key={`${item.date}-${item.href}-${item.text}`} max={4} className="card-frame rounded-2xl">
+              <TiltCard as="li" key={`${item.date}-${item.href}-${item.text}`} max={4} className="card-frame rounded-[12px]">
               <motion.div
-                className="card-glass rounded-[15px] p-4 md:px-5 md:py-4 flex flex-col sm:flex-row sm:items-center gap-3 transition-shadow"
+                className="card-glass rounded-[12px] p-4 md:px-5 md:py-4 flex flex-col sm:flex-row sm:items-center gap-3"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.25) }}
               >
                 <span
-                  className={`${item.color} text-black text-xs md:text-sm font-bold px-3 py-1 rounded-full self-start whitespace-nowrap shadow-sm`}
+                  className="text-[#74ACDF] text-sm md:text-[15px] font-semibold self-start whitespace-nowrap tabular-nums sm:w-[7.5rem] flex-shrink-0"
                 >
                   {item.date}
                 </span>
@@ -139,7 +147,7 @@ export function LatestSection() {
                 <a
                   href={item.href}
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex items-center gap-1 font-semibold text-[#2F81F7] text-sm whitespace-nowrap self-start sm:self-center"
+                  className="flex items-center gap-1 font-semibold text-[#74ACDF] text-sm whitespace-nowrap self-start sm:self-center"
                 >
                   {item.linkLabel}
                   <ArrowUpRight className="w-4 h-4" />

@@ -86,7 +86,7 @@ export function EducationSection() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4 text-on-terrain">
-              Education &amp; <span className="bg-[#2F81F7] text-white px-3 py-1 inline-block">certificates</span>
+              Education &amp; certificates
             </h2>
           </motion.div>
 
@@ -94,7 +94,7 @@ export function EducationSection() {
             {(showAll ? education : education.slice(0, 3)).map((item, index) => (
               <motion.div
                 key={index}
-                className={`card-glass rounded-[24px] p-6 transition-all duration-300 ${item.inProgress ? "ring-2 ring-[#2F81F7]" : ""}`}
+                className={`card-glass rounded-[14px] p-6 transition-all duration-300 ${item.inProgress ? "ring-1 ring-[#F5C451]" : ""}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -102,7 +102,7 @@ export function EducationSection() {
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className={`w-12 h-12 ${item.inProgress ? "bg-[#2F81F7]" : "bg-[#10B981]"} rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg`}
+                    className={`w-12 h-12 bg-[#1A2740] border border-[#26324C] rounded-xl flex items-center justify-center flex-shrink-0`}
                   >
                     {item.inProgress ? (
                       <BookOpen className="w-6 h-6 text-white" />
@@ -112,10 +112,10 @@ export function EducationSection() {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-white mb-1">{item.title}</h3>
-                    <p className="text-[#2F81F7] font-semibold text-sm mb-1">{item.institution}</p>
+                    <p className="text-[#74ACDF] font-semibold text-sm mb-1">{item.institution}</p>
                     {item.period && <p className="text-slate-300 text-sm mb-2">{item.period}</p>}
                     <span
-                      className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${item.inProgress ? "bg-[#2F81F7]/10 text-[#2F81F7]" : "bg-[#10B981]/10 text-[#10B981]"}`}
+                      className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${item.inProgress ? "bg-[#F5C451]/10 text-[#F5C451]" : "bg-[#74ACDF]/10 text-[#74ACDF]"}`}
                     >
                       {item.status}
                     </span>
@@ -127,7 +127,7 @@ export function EducationSection() {
           <div className="flex justify-center mt-8">
             <button
               onClick={() => setShowAll(!showAll)}
-              className="bg-white text-[#0a1020] hover:bg-[#FFC224] font-semibold px-8 py-3 rounded-full transition-all"
+              className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] font-semibold px-8 py-3 rounded-[10px] transition-all"
             >
               {showAll ? "Show less" : "See all education"}
             </button>

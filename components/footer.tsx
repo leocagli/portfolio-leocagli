@@ -40,7 +40,7 @@ export function Footer() {
                   href="https://linkedin.com/in/leocagli"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-[#2F81F7] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity"
+                  className="w-10 h-10 bg-[#1A2740] border border-[#26324C] rounded-full flex items-center justify-center hover:border-[#74ACDF] transition-colors"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5" />
@@ -65,7 +65,7 @@ export function Footer() {
                 </a>
                 <a
                   href="mailto:leocagli@gmail.com"
-                  className="w-10 h-10 bg-[#FF6B7A] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity"
+                  className="w-10 h-10 bg-[#1A2740] border border-[#26324C] rounded-full flex items-center justify-center hover:border-[#74ACDF] transition-colors"
                   aria-label="Email"
                 >
                   <Mail className="w-5 h-5" />
