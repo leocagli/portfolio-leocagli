@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { ProjectNavLinks } from "@/components/project-nav-links"
 import { shouldUseMotion } from "@/components/three-ux/env"
@@ -92,207 +92,336 @@ function ProjectGrid() {
   )
 }
 
-export function HeroProjectNav() {
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const [motionOn, setMotionOn] = useState(false)
-  const [visible, setVisible] = useState(false)
-  const [tabHidden, setTabHidden] = useState(false)
-  const [target, setTarget] = useState(0)
-  const angleRef = useRef(0)
-  const [angle, setAngle] = useState(0)
-  const tiltRef = useRef({ x: 0, y: 0 })
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const drag = useRef<{ startX: number; startTarget: number; moved: boolean } | null>(null)
+const DOT_ON = "w-7 bg-[#F5C451]"
+const DOT_OFF = "w-2.5 bg-white/70"
+
+function Dots({ active, onPick }: { active: number; onPick: (i: number) => void }) {
+  return (
+    <div className="flex justify-center gap-2 mt-3">
+      {PROJECTS.map((project, i) => (
+        <button
+          key={project.href}
+          type="button"
+          aria-label={`Show ${project.label}`}
+          aria-current={active === i}
+          onClick={() => onPick(i)}
+          className={`h-2.5 rounded-full border border-white/30 transition-[width,background-color] ${
+            active === i ? DOT_ON : DOT_OFF
+          }`}
+        />
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Touch screens: a native scroll-snap row. The browser scrolls it on the
+ * compositor, so it follows the finger and keeps its own momentum; script only
+ * reads the position to light the matching dot.
+ */
+function ProjectSnap() {
+  const rowRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
 
   useEffect(() => {
-    setMotionOn(shouldUseMotion())
-    setTabHidden(document.hidden)
-    const el = wrapRef.current
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 })
-    if (el) io.observe(el)
-    const onVis = () => setTabHidden(document.hidden)
-    document.addEventListener("visibilitychange", onVis)
+    const row = rowRef.current
+    if (!row) return
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const center = row.scrollLeft + row.clientWidth / 2
+      let best = 0
+      let bestDist = Number.POSITIVE_INFINITY
+      for (let i = 0; i < row.children.length; i++) {
+        const card = row.children[i] as HTMLElement
+        const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center)
+        if (dist < bestDist) {
+          bestDist = dist
+          best = i
+        }
+      }
+      setActive(best)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read)
+    }
+    row.addEventListener("scroll", onScroll, { passive: true })
     return () => {
-      io.disconnect()
-      document.removeEventListener("visibilitychange", onVis)
+      row.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(raf)
     }
   }, [])
 
-  const animating = motionOn && visible && !tabHidden
+  const go = useCallback((i: number) => {
+    const row = rowRef.current
+    const card = row?.children[i] as HTMLElement | undefined
+    if (!row || !card) return
+    row.scrollTo({ left: card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2, behavior: "smooth" })
+  }, [])
 
-  useEffect(() => {
-    if (!animating) {
-      angleRef.current = target
-      setAngle(target)
-      return
-    }
-    let raf = 0
-    let last = 0
+  return (
+    <div className="mb-5 -mx-4">
+      <div
+        ref={rowRef}
+        role="group"
+        aria-label="Project carousel"
+        className="relative flex gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-[11%] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-overflow-scrolling:touch]"
+      >
+        {PROJECTS.map((project, i) => (
+          <a
+            key={project.href}
+            href={project.href}
+            className="snap-center shrink-0 w-[78%] max-w-[340px] card-glass rounded-[12px] overflow-hidden"
+          >
+            <img
+              src={project.src}
+              alt={project.alt}
+              loading={i < 2 ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+              className="w-full aspect-[2/1] object-cover object-center"
+            />
+            <p className="text-sm font-bold text-center py-2 px-2 text-white">{project.label}</p>
+          </a>
+        ))}
+      </div>
+      <Dots active={active} onPick={go} />
+    </div>
+  )
+}
+
+const SPACING = 236
+
+/**
+ * Mouse and trackpad: the 3D cover flow. Positions are written straight to the
+ * elements each frame (no React render per frame), a drag moves the cards with
+ * the pointer, and the loop stops as soon as everything has settled.
+ */
+function ProjectCoverflow() {
+  const tiltRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([])
+  const [active, setActive] = useState(0)
+  const st = useRef({
+    angle: 0,
+    target: 0,
+    tiltX: 0,
+    tiltY: 0,
+    tiltToX: 0,
+    tiltToY: 0,
+    raf: 0,
+    last: 0,
+    drag: null as { startX: number; startAngle: number; moved: boolean } | null,
+    dragged: false,
+  })
+
+  const paint = useCallback(() => {
+    const s = st.current
+    cardRefs.current.forEach((el, i) => {
+      if (!el) return
+      const offset = shortestOffset(i, s.angle)
+      const dist = Math.abs(offset)
+      const opacity = dist > 2.2 ? 0 : 1 - dist * 0.18
+      el.style.transform = `translate3d(${offset * SPACING}px, 0, ${-dist * 90}px) rotateY(${offset * -28}deg) scale(${
+        1 - Math.min(dist, 2) * 0.12
+      })`
+      el.style.opacity = String(opacity)
+      el.style.zIndex = String(Math.round(20 - dist * 4))
+      el.style.visibility = opacity === 0 ? "hidden" : "visible"
+    })
+    if (tiltRef.current) tiltRef.current.style.transform = `rotateX(${s.tiltX}deg) rotateY(${s.tiltY}deg)`
+  }, [])
+
+  const run = useCallback(() => {
+    const s = st.current
+    if (s.raf) return
+    s.last = 0
     const tick = (now: number) => {
-      if (now - last >= 1000 / 30) {
-        last = now
-        const cur = angleRef.current
-        let diff = target - cur
+      const dt = s.last ? Math.min(64, now - s.last) : 16
+      s.last = now
+      const k = 1 - Math.exp(-dt / 110)
+      let moving = false
+      if (!s.drag) {
+        let diff = s.target - s.angle
         while (diff > N / 2) diff -= N
         while (diff < -N / 2) diff += N
-        const next = Math.abs(diff) < 0.002 ? target : cur + diff * 0.18
-        angleRef.current = next
-        setAngle(next)
-        const tx = tiltRef.current
-        setTilt({ x: tx.x * 0.85, y: tx.y * 0.85 })
+        if (Math.abs(diff) < 0.001) s.angle = s.target
+        else {
+          s.angle += diff * k
+          moving = true
+        }
       }
-      raf = requestAnimationFrame(tick)
+      const dx = s.tiltToX - s.tiltX
+      const dy = s.tiltToY - s.tiltY
+      if (Math.abs(dx) + Math.abs(dy) > 0.01) {
+        s.tiltX += dx * k
+        s.tiltY += dy * k
+        moving = true
+      } else {
+        s.tiltX = s.tiltToX
+        s.tiltY = s.tiltToY
+      }
+      paint()
+      s.raf = moving || s.drag ? requestAnimationFrame(tick) : 0
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [animating, target])
+    s.raf = requestAnimationFrame(tick)
+  }, [paint])
 
-  const go = useCallback((i: number) => setTarget(wrapIndex(i)), [])
+  useLayoutEffect(() => {
+    paint()
+    const s = st.current
+    return () => cancelAnimationFrame(s.raf)
+  }, [paint])
 
-  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!motionOn || drag.current) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    tiltRef.current = {
-      x: ((e.clientY - rect.top) / rect.height - 0.5) * -6,
-      y: ((e.clientX - rect.left) / rect.width - 0.5) * 8,
-    }
-  }
+  const go = useCallback(
+    (i: number) => {
+      const next = wrapIndex(i)
+      st.current.target = next
+      setActive(next)
+      run()
+    },
+    [run],
+  )
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!motionOn || e.button !== 0) return
-    drag.current = { startX: e.clientX, startTarget: target, moved: false }
-    e.currentTarget.setPointerCapture(e.pointerId)
+    if (e.button !== 0) return
+    st.current.drag = { startX: e.clientX, startAngle: st.current.angle, moved: false }
+    st.current.dragged = false
   }
 
-  const onPointerDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return
-    const dx = e.clientX - drag.current.startX
-    if (Math.abs(dx) > 8) drag.current.moved = true
-    const raw = drag.current.startTarget - dx / 220
-    setTarget(raw)
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const s = st.current
+    if (s.drag) {
+      const dx = e.clientX - s.drag.startX
+      if (!s.drag.moved && Math.abs(dx) > 8) {
+        s.drag.moved = true
+        s.dragged = true
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }
+      if (s.drag.moved) {
+        s.angle = s.drag.startAngle - dx / SPACING
+        run()
+      }
+      return
+    }
+    if (e.pointerType !== "mouse") return
+    const rect = e.currentTarget.getBoundingClientRect()
+    s.tiltToX = ((e.clientY - rect.top) / rect.height - 0.5) * -6
+    s.tiltToY = ((e.clientX - rect.left) / rect.width - 0.5) * 8
+    run()
   }
 
-  const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return
-    const moved = drag.current.moved
-    drag.current = null
-    setTarget((t) => wrapIndex(Math.round(t)))
-    if (moved) e.preventDefault()
+  const onPointerUp = () => {
+    const s = st.current
+    if (!s.drag) return
+    const moved = s.drag.moved
+    s.drag = null
+    if (moved) go(Math.round(s.angle))
+    // Let the click that follows a drag see the flag, then clear it.
+    setTimeout(() => {
+      s.dragged = false
+    }, 0)
   }
 
   return (
-    <div ref={wrapRef} className="mt-2 md:mt-4">
-      <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-white text-on-terrain">Explore projects</h2>
-      <p className="text-slate-100 text-sm md:text-base font-medium text-center mb-5 max-w-xl mx-auto text-on-terrain">
-        {motionOn
-          ? "Browse the cards, then open a project to read the full story."
-          : "Open a project to read the full story in one place."}
-      </p>
-
-      {motionOn ? (
-        <div className="relative mb-5">
-          <div
-            className="relative h-[250px] md:h-[320px] rounded-[14px] border border-white/15 bg-white/5 overflow-hidden touch-pan-y"
-            onPointerMove={(e) => {
-              onPointerMove(e)
-              onPointerDrag(e)
-            }}
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-            onPointerLeave={() => {
-              tiltRef.current = { x: 0, y: 0 }
-            }}
-          >
-            <div
-              className="absolute inset-0"
-              style={{
-                perspective: "900px",
-                perspectiveOrigin: "50% 48%",
-              }}
-            >
-              <div
-                className="absolute inset-0"
-                style={{
-                  transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-                  transformStyle: "preserve-3d",
-                }}
-              >
-                {PROJECTS.map((project, i) => {
-                  const offset = shortestOffset(i, angle)
-                  const x = offset * (typeof window !== "undefined" && window.innerWidth < 768 ? 148 : 200)
-                  const z = -Math.abs(offset) * 90
-                  const rotY = offset * -28
-                  const scale = 1 - Math.min(Math.abs(offset), 2) * 0.12
-                  const opacity = Math.abs(offset) > 2.2 ? 0 : 1 - Math.abs(offset) * 0.18
-                  const focused = Math.abs(offset) < 0.45
-                  return (
-                    <a
-                      key={project.href}
-                      href={project.href}
-                      onClick={(e) => {
-                        if (drag.current?.moved) {
-                          e.preventDefault()
-                          return
-                        }
-                        if (!focused) {
-                          e.preventDefault()
-                          go(i)
-                        }
-                      }}
-                      className="absolute left-1/2 top-[46%] w-[190px] md:w-[250px] -ml-[95px] md:-ml-[125px] -mt-[70px] md:-mt-[88px] card-glass rounded-[12px] overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
-                      style={{
-                        transform: `translate3d(${x}px, 0, ${z}px) rotateY(${rotY}deg) scale(${scale})`,
-                        opacity,
-                        zIndex: Math.round(20 - Math.abs(offset) * 4),
-                        pointerEvents: opacity < 0.15 ? "none" : "auto",
-                      }}
-                      aria-current={focused ? "true" : undefined}
-                    >
-                      <img
-                        src={project.src}
-                        alt={project.alt}
-                        className="w-full h-[132px] md:h-[168px] object-cover object-center pointer-events-none"
-                        draggable={false}
-                      />
-                      <p className="text-sm md:text-base font-bold text-center py-2 px-2 bg-black/40 text-white">{project.label}</p>
-                    </a>
-                  )
-                })}
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-label="Previous project"
-              onClick={() => go(Math.round(target) - 1)}
-              className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-white/90 border border-white/30 rounded-full shadow-lg"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next project"
-              onClick={() => go(Math.round(target) + 1)}
-              className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-white/90 border border-white/30 rounded-full shadow-lg"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-          <div className="flex justify-center gap-2 mt-3">
+    <div className="relative mb-5">
+      <div
+        className="relative h-[320px] rounded-[14px] border border-[#26324C] bg-[#121A2C]/60 overflow-hidden select-none"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onPointerLeave={() => {
+          st.current.tiltToX = 0
+          st.current.tiltToY = 0
+          run()
+        }}
+      >
+        <div className="absolute inset-0" style={{ perspective: "900px", perspectiveOrigin: "50% 48%" }}>
+          <div ref={tiltRef} className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
             {PROJECTS.map((project, i) => (
-              <button
+              <a
                 key={project.href}
-                type="button"
-                aria-label={`Show ${project.label}`}
-                aria-current={wrapIndex(Math.round(target)) === i}
-                onClick={() => go(i)}
-                className={`h-2.5 rounded-full border border-white/30 transition-all ${
-                  wrapIndex(Math.round(target)) === i ? "w-7 bg-[#F5C451]" : "w-2.5 bg-white/70"
-                }`}
-              />
+                ref={(el) => {
+                  cardRefs.current[i] = el
+                }}
+                href={project.href}
+                draggable={false}
+                onClick={(e) => {
+                  if (st.current.dragged) {
+                    e.preventDefault()
+                    return
+                  }
+                  if (Math.abs(shortestOffset(i, st.current.angle)) >= 0.45) {
+                    e.preventDefault()
+                    go(i)
+                  }
+                }}
+                className="absolute left-1/2 top-[46%] w-[300px] -ml-[150px] -mt-[104px] card-glass rounded-[12px] overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.35)] will-change-transform"
+                aria-current={active === i ? "true" : undefined}
+              >
+                <img
+                  src={project.src}
+                  alt={project.alt}
+                  decoding="async"
+                  draggable={false}
+                  className="w-full h-[168px] object-cover object-center pointer-events-none"
+                />
+                <p className="text-base font-bold text-center py-2 px-2 text-white">{project.label}</p>
+              </a>
             ))}
           </div>
         </div>
+        <button
+          type="button"
+          aria-label="Previous project"
+          onClick={() => go(st.current.target - 1)}
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-white/90 border border-white/30 rounded-full shadow-lg"
+        >
+          <ChevronLeft className="w-5 h-5 text-[#0C1220]" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next project"
+          onClick={() => go(st.current.target + 1)}
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-white/90 border border-white/30 rounded-full shadow-lg"
+        >
+          <ChevronRight className="w-5 h-5 text-[#0C1220]" />
+        </button>
+      </div>
+      <Dots active={active} onPick={go} />
+    </div>
+  )
+}
+
+type Mode = "grid" | "snap" | "coverflow"
+
+export function HeroProjectNav() {
+  // Starts as the plain grid (also what reduced-motion and low-end devices keep),
+  // then picks the carousel that suits the input: native swipe on touch screens,
+  // the 3D cover flow with a mouse.
+  const [mode, setMode] = useState<Mode>("grid")
+
+  useEffect(() => {
+    if (!shouldUseMotion()) return
+    const touch = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768
+    setMode(touch ? "snap" : "coverflow")
+  }, [])
+
+  return (
+    <div className="mt-2 md:mt-4">
+      <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-white text-on-terrain">Explore projects</h2>
+      <p className="text-slate-100 text-sm md:text-base font-medium text-center mb-5 max-w-xl mx-auto text-on-terrain">
+        {mode === "grid"
+          ? "Open a project to read the full story in one place."
+          : mode === "snap"
+            ? "Swipe through the projects, then open one to read the full story."
+            : "Browse the cards, then open a project to read the full story."}
+      </p>
+
+      {mode === "snap" ? (
+        <ProjectSnap />
+      ) : mode === "coverflow" ? (
+        <ProjectCoverflow />
       ) : (
         <div className="mb-5">
           <ProjectGrid />
