@@ -15,6 +15,14 @@ const nataSans = localFont({
   display: "swap",
 })
 
+// Montserrat is the face of the Argentina.dev wordmark: it sets headings and the header.
+const montserrat = localFont({
+  src: "./fonts/Montserrat-latin.woff2",
+  weight: "100 900",
+  variable: "--font-montserrat",
+  display: "swap",
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://leocagli.com"),
   title: "Leonardo Cagliero | Product, Data and AI Automation",
@@ -48,7 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-[#0C1220] scroll-smooth">
-      <body className={`${nataSans.variable} font-sans antialiased overflow-x-hidden`}>{children}</body>
+      <body className={`${nataSans.variable} ${montserrat.variable} font-sans antialiased overflow-x-hidden`}>{children}</body>
     </html>
   )
 }

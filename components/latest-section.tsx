@@ -23,6 +23,13 @@ const latest: LatestItem[] = [
   },
   {
     date: "Dec 2026",
+    text: "Launched Katsociety, a browser game about a neighbourhood of paper kittens.",
+    color: "bg-[#74ACDF]",
+    href: "#katsociety",
+    linkLabel: "See Katsociety",
+  },
+  {
+    date: "Dec 2026",
     text: "Argentina.dev site relaunched: network map, community directory and automatic events.",
     color: "bg-[#74ACDF]",
     href: "https://argentinadev.vercel.app",
@@ -35,6 +42,13 @@ const latest: LatestItem[] = [
     color: "bg-[#FF6B7A]",
     href: "#argentina-dev",
     linkLabel: "See Argentina.dev",
+  },
+  {
+    date: "Nov 2026",
+    text: "Built Space Tokens, an educational exoplanet game, for the NASA Space Apps pre-hackathon classes at UCASAL and UNSa.",
+    color: "bg-[#74ACDF]",
+    href: "#space-tokens",
+    linkLabel: "See Space Tokens",
   },
   {
     date: "6 Nov 2026",

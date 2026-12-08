@@ -19,6 +19,18 @@ const PROJECTS = [
     alt: "BA Protege Plus app: blocking a site and sending a suggestion, from the project video.",
   },
   {
+    href: "#katsociety",
+    label: "Katsociety",
+    src: "/images/katsociety-cover.webp",
+    alt: "Katsociety title screen: paper kittens walking through their town.",
+  },
+  {
+    href: "#space-tokens",
+    label: "Space Tokens",
+    src: "/images/space-tokens-cover.webp",
+    alt: "Space Tokens title screen: real exoplanet explorer.",
+  },
+  {
     href: "#medflow",
     label: "MedFlow",
     src: "/images/medflow-logo.webp",
@@ -59,7 +71,7 @@ function shortestOffset(i: number, active: number) {
 
 function ProjectGrid() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
       {PROJECTS.map((project) => (
         <a
           key={project.href}

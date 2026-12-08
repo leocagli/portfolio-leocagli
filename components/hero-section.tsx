@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, Briefcase, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight, Briefcase, ChevronLeft, ChevronRight, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useEffect, useCallback } from "react"
@@ -29,8 +29,32 @@ const profilePhotos = [
     alt: "Leonardo Cagliero speaking at a blockchain conference",
   },
   {
+    src: "/images/profile-blue-wall.webp",
+    alt: "Leonardo Cagliero in a white shirt and black tie, standing with two other people in front of a blue wall",
+  },
+  {
+    src: "/images/profile-on-camera.webp",
+    alt: "Leonardo Cagliero being filmed for an interview",
+  },
+  {
+    src: "/images/profile-laptop-outdoors.webp",
+    alt: "Leonardo Cagliero going over a laptop with another person outdoors, with mountains behind",
+  },
+  {
+    src: "/images/profile-blockchain-faces.webp",
+    alt: "Leonardo Cagliero in a white lab coat at HackMeridian, in a Blockchain Faces portrait",
+  },
+  {
+    src: "/images/profile-talking-outdoors.webp",
+    alt: "Leonardo Cagliero talking with another person outdoors, a laptop under his arm",
+  },
+  {
     src: "/images/profile-puna-tech.jpeg",
     alt: "Leonardo Cagliero speaking as staff at PunaTech 2026 in Salta, Argentina",
+  },
+  {
+    src: "/images/profile-cabildo-tech.webp",
+    alt: "Leonardo Cagliero speaking at Cabildo Tech in Jujuy",
   },
 ]
 
@@ -70,7 +94,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-[44px] leading-[44px] md:text-[76px] font-extrabold md:leading-[72px] text-white tracking-[-0.03em] text-on-sky">
+          <h1 className="text-[40px] leading-[43px] md:text-[68px] font-extrabold md:leading-[70px] text-white tracking-[-0.035em] text-on-sky">
             I build products, analyze{" "}
             data and automate work with{" "}
             AI.
@@ -100,7 +124,7 @@ export function HeroSection() {
           <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 pt-4">
             <Button
               asChild
-              className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] rounded-[10px] py-5 px-8 md:py-[22px] md:px-[48px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
+              className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] rounded-[10px] py-5 px-8 md:py-[22px] md:px-8 text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
             >
               <a href="#latest">
                 <ArrowRight className="w-5 h-5" />
@@ -110,11 +134,20 @@ export function HeroSection() {
             <Button
               asChild
               variant="outline"
-              className="bg-[#0C1220] border border-[#0C1220] text-white hover:bg-[#1A2740] hover:border-[#1A2740] hover:text-white rounded-[10px] py-5 px-8 md:py-[22px] md:px-[48px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
+              className="bg-[#0C1220] border border-[#0C1220] text-white hover:bg-[#1A2740] hover:border-[#1A2740] hover:text-white rounded-[10px] py-5 px-8 md:py-[22px] md:px-8 text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
             >
               <a href="#experience">
                 <Briefcase className="w-5 h-5" />
                 View experience
+              </a>
+            </Button>
+            <Button
+              asChild
+              className="bg-white border border-white text-[#0C1220] hover:bg-[#E8F0F9] hover:border-[#E8F0F9] rounded-[10px] py-5 px-8 md:py-[22px] md:px-8 text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
+            >
+              <a href="/cv/Leonardo-Cagliero-CV.pdf" download="Leonardo-Cagliero-CV.pdf">
+                <Download className="w-5 h-5" />
+                Download CV
               </a>
             </Button>
           </div>
@@ -159,7 +192,7 @@ export function HeroSection() {
               </button>
             </div>
 
-            <div className="flex justify-center gap-3 mt-4">
+            <div className="flex justify-center gap-2 mt-4">
               {profilePhotos.map((photo, index) => (
                 <button
                   key={photo.src}
