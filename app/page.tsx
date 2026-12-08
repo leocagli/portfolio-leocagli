@@ -7,15 +7,16 @@ import { AwardsSection } from "@/components/awards-section"
 import { TalksSection } from "@/components/talks-section"
 import { EducationSection } from "@/components/education-section"
 import { Footer } from "@/components/footer"
-import { SiteBackgroundMount } from "@/components/three-ux/site-background-mount"
+import { SkyBackground } from "@/components/sky-background"
 
 export default function Home() {
   return (
     <>
-      <SiteBackgroundMount />
+      <SkyBackground />
       <main className="relative z-10 min-h-screen">
       <Navigation />
       <HeroSection />
+      <div className="flow-root bg-[#0C1220]">
       <LatestSection />
       <ExperienceSection />
       <PortfolioSection />
@@ -23,6 +24,7 @@ export default function Home() {
       <TalksSection />
       <EducationSection />
       <Footer />
+      </div>
     </main>
     </>
   )
