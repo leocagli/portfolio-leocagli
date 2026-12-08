@@ -3,6 +3,7 @@ export const PROJECT_LINKS = [
   { href: "#ba-protege-plus", label: "BA Protege Plus" },
   { href: "#katsociety", label: "Katsociety" },
   { href: "#space-tokens", label: "Space Tokens" },
+  { href: "#stellar-game-hub", label: "Stellar Game Hub" },
   { href: "#medflow", label: "MedFlow" },
   { href: "#runa", label: "Runa" },
   { href: "#agentic-city", label: "Agentic City" },

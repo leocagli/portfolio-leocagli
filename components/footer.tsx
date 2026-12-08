@@ -17,6 +17,7 @@ const projectLinks = [
   { href: "https://cosmospay.lat", label: "cosmospay.lat" },
   { href: "https://cosmosapp.lat", label: "cosmosapp.lat" },
   { href: "#projects", label: "Argentina.dev" },
+  { href: "https://stellargame.vercel.app", label: "Stellar Game Hub" },
   { href: "https://katsociety.vercel.app", label: "Katsociety" },
   { href: "https://space-tokens.vercel.app", label: "Space Tokens" },
   { href: "https://github.com/Bitcoindefi/runa", label: "Runa" },

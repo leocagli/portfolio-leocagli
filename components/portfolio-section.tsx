@@ -145,6 +145,33 @@ const projects: Project[] = [
     ],
   },
   {
+    id: "stellar-game-hub",
+    title: "Stellar Game Hub",
+    category: "Game launcher",
+    paragraphs: [
+      "A game launcher that is itself a web app. It opens web games from the Stellar ecosystem inside the store, with nothing to install, and ties your profile, high scores and achievements to a Stellar account.",
+      "Sign in with a passkey, the Cosmos Pay Wallet or any Stellar wallet. The catalogue includes my own games (Runa, Human vs Bots, Katsociety and Space Tokens) next to games by other Stellar builders. Installable as an app, in Spanish and English. It runs on testnet: nothing in it uses real money.",
+    ],
+    tags: ["Games", "Stellar", "Passkeys", "PWA"],
+    bgColor: "bg-[#334155]",
+    tagColor: "bg-[#74ACDF]",
+    href: "https://stellargame.vercel.app",
+    links: [
+      { href: "https://stellargame.vercel.app", label: "Open Stellar Game Hub" },
+      { href: "https://github.com/Bitcoindefi/stellar-game-hub", label: "View on GitHub" },
+    ],
+    media: [
+      {
+        src: "/images/stellar-game-hub-cover.webp",
+        alt: "Stellar Game Hub: web games from the Stellar ecosystem, played in the browser.",
+      },
+      {
+        src: "/images/stellar-game-hub-store.webp",
+        alt: "Stellar Game Hub store: a featured game with a list of other games beside it.",
+      },
+    ],
+  },
+  {
     id: "medflow",
     title: "MedFlow",
     category: "Health",

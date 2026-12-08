@@ -31,6 +31,12 @@ const PROJECTS = [
     alt: "Space Tokens title screen: real exoplanet explorer.",
   },
   {
+    href: "#stellar-game-hub",
+    label: "Stellar Game Hub",
+    src: "/images/stellar-game-hub-cover.webp",
+    alt: "Stellar Game Hub: web games from the Stellar ecosystem, played in the browser.",
+  },
+  {
     href: "#medflow",
     label: "MedFlow",
     src: "/images/medflow-logo.webp",
@@ -71,14 +77,14 @@ function shortestOffset(i: number, active: number) {
 
 function ProjectGrid() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
       {PROJECTS.map((project) => (
         <a
           key={project.href}
           href={project.href}
           className="group card-glass rounded-[12px] overflow-hidden"
         >
-          <img src={project.src} alt={project.alt} className="w-full h-28 md:h-32 object-cover object-center" />
+          <img src={project.src} alt={project.alt} className="w-full h-28 md:h-44 object-cover object-center" />
           <p className="text-sm font-bold text-center py-2 px-2">{project.label}</p>
         </a>
       ))}

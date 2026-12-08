@@ -45,6 +45,13 @@ const latest: LatestItem[] = [
   },
   {
     date: "Nov 2026",
+    text: "Launched Stellar Game Hub, a web launcher for games from the Stellar ecosystem.",
+    color: "bg-[#74ACDF]",
+    href: "#stellar-game-hub",
+    linkLabel: "See Stellar Game Hub",
+  },
+  {
+    date: "Nov 2026",
     text: "Built Space Tokens, an educational exoplanet game, for the NASA Space Apps pre-hackathon classes at UCASAL and UNSa.",
     color: "bg-[#74ACDF]",
     href: "#space-tokens",
