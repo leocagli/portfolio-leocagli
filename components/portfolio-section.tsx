@@ -2,6 +2,7 @@
 
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import { motion } from "framer-motion"
+import { useState } from "react"
 import { MediaCarousel, YouTubeEmbed, type MediaSlide } from "@/components/media-carousel"
 import { TiltCard } from "@/components/three-ux/tilt-card"
 
@@ -285,18 +286,169 @@ const projects: Project[] = [
   },
 ]
 
-const moreProjects: { title: string; href: string }[] = [
-  { title: "Passpay", href: "https://github.com/Bitcoindefi/Passpay" },
-  { title: "Open Stellar", href: "https://github.com/Bitcoindefi/Open-Stellar" },
-  { title: "Open Stellar Passport", href: "https://github.com/Bitcoindefi/open-stellar-passport" },
-  { title: "Agente Smith", href: "https://github.com/Bitcoindefi/agente-smith" },
-  { title: "Stellar Game Studio", href: "https://github.com/Bitcoindefi/Stellar-Game-Studio" },
-  { title: "Human vs Bots", href: "https://github.com/Bitcoindefi/Human-vs-bots" },
-  { title: "PlatanPay", href: "https://github.com/Bitcoindefi/Platan-pay" },
-  { title: "Tralala Contracts", href: "https://tralala-contracts-gray.vercel.app" },
+type MoreProject = {
+  title: string
+  description: string
+  /** Where the code lives. */
+  href: string
+  /** A running version, when the repository names one. */
+  live?: string
+}
+
+const moreProjects: MoreProject[] = [
+  {
+    title: "Passpay",
+    description:
+      "Charge in pesos, save in dollars: connects Argentina's Transferencias 3.0 QR payments to settlement in USDC or XLM on Stellar.",
+    href: "https://github.com/Bitcoindefi/Passpay",
+    live: "https://passpay-one.vercel.app",
+  },
+  {
+    title: "Human vs Bots",
+    description: "Turn-based strategy game on a hex map, with a Web3-ready flow on Stellar.",
+    href: "https://github.com/Bitcoindefi/Human-vs-bots",
+    live: "https://human-vs-bots.vercel.app",
+  },
+  {
+    title: "Martiall",
+    description:
+      "Web app to learn and train martial arts with an animated coach. The phone camera follows your body and scores each technique, across 17 disciplines.",
+    href: "https://github.com/Bitcoindefi/martiall",
+    live: "https://martiall.vercel.app",
+  },
+  {
+    title: "Open Stellar Passport",
+    description:
+      "A zero-knowledge passport that lets AI agents pay without exposing their owner or their balance. Built for Stellar Hacks: Real-World ZK.",
+    href: "https://github.com/Bitcoindefi/open-stellar-passport",
+    live: "https://bitcoindefi.github.io/open-stellar-passport/",
+  },
+  {
+    title: "Tralalero Contracts",
+    description:
+      "Visual smart-contract builder: snap blocks together and deploy to Stellar (Soroban) or to EVM chains. As Tralala Contracts it was Top 5 at Meridian Rio.",
+    href: "https://github.com/Bitcoindefi/tralalero-contracts",
+    live: "https://tralala-contracts-gray.vercel.app",
+  },
+  {
+    title: "PlatanPay",
+    description:
+      "Agentic-commerce prototype: users delegate purchases to AI agents, with approval flows. Team project at Platanus Hack 26, Buenos Aires.",
+    href: "https://github.com/Bitcoindefi/Platan-pay",
+  },
+  {
+    title: "ReFinance",
+    description:
+      "Programmable transparency for NGOs through decentralized financial flows. 1st place at the Stellar Give Hackathon.",
+    href: "https://github.com/leocagli/frontend-refinance",
+    live: "https://v0-frontend-refinance.vercel.app",
+  },
+  {
+    title: "Sereno",
+    description:
+      "Private remittance rails with accountable edges, on Midnight Network. Built at the MLH Midnight Hackathon, July 2026.",
+    href: "https://github.com/Bitcoindefi/sereno",
+    live: "https://sereno-kappa-eight.vercel.app",
+  },
+  {
+    title: "ArkivGate",
+    description:
+      "Policy gateway for AI agents: checks prompt risk, x402 payment intent and wallet threat intelligence, then writes auditable evidence to Arkiv.",
+    href: "https://github.com/Bitcoindefi/arkivgate",
+    live: "https://arkivgate.vercel.app",
+  },
+  {
+    title: "Nomos Data",
+    description:
+      "Execution ledger for AI teams on Arkiv: every agent run is stored as queryable records and receipts instead of staying in app logs.",
+    href: "https://github.com/Bitcoindefi/nomos-data",
+  },
+  {
+    title: "Liberators",
+    description:
+      "Command center for self-evolving AI agents whose full state can be backed up, owned and revived from Arkiv.",
+    href: "https://github.com/Bitcoindefi/Liberators",
+    live: "https://v0-liberators.vercel.app",
+  },
+  {
+    title: "Open Stellar",
+    description: "Agent-commerce hub on Stellar: AI agents hire, pay and rate each other with x402 USDC payments.",
+    href: "https://github.com/Bitcoindefi/Open-Stellar",
+  },
+  {
+    title: "Agente Smith",
+    description:
+      "AI legal assistant for Argentine law, built on Claude Code: opens a case, confirms the jurisdiction, searches case law and computes deadlines.",
+    href: "https://github.com/Bitcoindefi/agente-smith",
+  },
+  {
+    title: "Groklaude",
+    description:
+      "Adversarial code review from Claude Code with Grok as the reviewer, built so the \"it is clean\" signal can be verified.",
+    href: "https://github.com/Bitcoindefi/Groklaude",
+  },
+  {
+    title: "Tienda Blue",
+    description:
+      "E-commerce platform that runs third-party apps, with separate trust boundaries so outside code cannot slow the storefront or touch the checkout.",
+    href: "https://github.com/Bitcoindefi/tienda-blue",
+  },
+  {
+    title: "EnFoco",
+    description:
+      "One task, one light on: a prototype for adults with ADHD. Built in a team of two at Portugal Tech Week's Hackathon for a Cause.",
+    href: "https://github.com/Bitcoindefi/foco-tdah",
+    live: "https://enfoco-nine.vercel.app",
+  },
+  {
+    title: "En Masa",
+    description: "B2B food-supply MVP with agentic AI, reorder mandates and an x402 payments demo. Hackathon project.",
+    href: "https://github.com/Bitcoindefi/en-masa-hackathon",
+  },
+  {
+    title: "Previate",
+    description: "3rd place in the Yellow Track at ETHGlobal Buenos Aires.",
+    href: "https://github.com/leocagli/previate",
+  },
+  {
+    title: "Arkiv Notas",
+    description: "Notes app on Arkiv with public reads, wallet-signed writes and legal analysis of PDF and text documents.",
+    href: "https://github.com/Bitcoindefi/arkiv-notes-mvp",
+  },
+  {
+    title: "Catto Donation System",
+    description: "Digital passports for animals on Sui, with escrowed donations released by milestones.",
+    href: "https://github.com/Bitcoindefi/Catto_Donation_System",
+  },
+  {
+    title: "World Cup 2026 prediction",
+    description:
+      "Machine-learning model that forecasts World Cup 2026 matches as home win, draw or away win, weighted towards recent form.",
+    href: "https://github.com/Bitcoindefi/prediccion-mundial-2026-ml",
+  },
+  {
+    title: "Gold price simulation",
+    description: "Monte Carlo simulation of the gold price, with a drift adjusted by public interest measured on Google Trends.",
+    href: "https://github.com/Bitcoindefi/Simulacion_Oro_Gtrends",
+  },
+  {
+    title: "Cobertura",
+    description: "Interactive page that explains a crypto hedging strategy with tokenized metals, with live prices.",
+    href: "https://github.com/Bitcoindefi/Cobertura",
+  },
+  {
+    title: "Stellar Game Studio",
+    description: "Fork of the Stellar Game Studio toolkit for building web3 games on Stellar.",
+    href: "https://github.com/Bitcoindefi/Stellar-Game-Studio",
+  },
 ]
 
+/** How many extra projects show before "Show all". */
+const MORE_PROJECTS_PREVIEW = 9
+
 export function PortfolioSection() {
+  const [showAllMore, setShowAllMore] = useState(false)
+
   return (
     <section id="projects" className="container mx-auto px-4 py-14 md:py-20">
       <div className="max-w-7xl mx-auto">
@@ -414,31 +566,64 @@ export function PortfolioSection() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <h3 className="text-2xl font-bold text-white">More projects</h3>
+            <div>
+              <h3 className="text-2xl font-bold text-white">More projects</h3>
+              <p className="text-[#B3C1D5] text-sm mt-1">Hackathon builds, prototypes and tools. Most are open source.</p>
+            </div>
             <a
               href="https://github.com/Bitcoindefi"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-[#0C1220] font-semibold px-6 py-3 rounded-full hover:bg-[#F5C451] transition-colors self-start"
+              className="inline-flex items-center gap-2 bg-[#F5C451] text-[#0C1220] font-semibold px-6 py-3 rounded-[10px] hover:bg-[#FAD67E] transition-colors self-start"
             >
               <Github className="w-5 h-5" />
               See more on GitHub
             </a>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {moreProjects.map((project) => (
-              <a
-                key={project.title}
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 bg-white/10 hover:bg-white/20 rounded-xl p-4 transition-colors"
-              >
-                <span className="text-white text-sm font-semibold">{project.title}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#F5C451] flex-shrink-0" />
-              </a>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-[#26324C]">
+            {(showAllMore ? moreProjects : moreProjects.slice(0, MORE_PROJECTS_PREVIEW)).map((project) => (
+              <li key={project.title} className="border-b border-[#26324C] py-4">
+                <h4 className="text-white text-[17px] font-bold leading-snug">{project.title}</h4>
+                <p className="text-[#B3C1D5] text-sm leading-relaxed mt-1">{project.description}</p>
+                <p className="flex flex-wrap gap-x-5 gap-y-1 mt-2 text-sm font-semibold">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline text-white inline-flex items-center gap-1"
+                      aria-label={`Open ${project.title}`}
+                    >
+                      Open
+                      <ArrowUpRight className="w-4 h-4 text-[#F5C451]" />
+                    </a>
+                  )}
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline text-white inline-flex items-center gap-1"
+                    aria-label={`${project.title} on GitHub`}
+                  >
+                    GitHub
+                    <ArrowUpRight className="w-4 h-4 text-[#F5C451]" />
+                  </a>
+                </p>
+              </li>
             ))}
-          </div>
+          </ul>
+          {moreProjects.length > MORE_PROJECTS_PREVIEW && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAllMore((open) => !open)}
+                aria-expanded={showAllMore}
+                className="inline-flex items-center justify-center min-h-11 px-6 rounded-[10px] border border-[#26324C] text-white font-semibold hover:border-[#74ACDF] transition-colors"
+              >
+                {showAllMore ? "Show fewer projects" : `Show all ${moreProjects.length} projects`}
+              </button>
+            </div>
+          )}
         </motion.div>
 
       </div>
