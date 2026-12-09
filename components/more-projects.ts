@@ -106,10 +106,11 @@ export const moreProjects: MoreProject[] = [
     slug: "nomos-data",
     title: "Nomos Data",
     description:
-      "Execution ledger for AI teams on Arkiv: every agent run is stored as queryable records and receipts instead of staying in app logs.",
+      "Marketplace of AI agents and models: give it a goal and it splits the work into subtasks, sends each one to the cheapest model that can do it well, and stores every run on Arkiv as verifiable receipts.",
     href: "https://github.com/Bitcoindefi/nomos-data",
+    live: "https://nomosdata.vercel.app",
     cover: "/images/more/nomos-data.webp",
-    coverAlt: "Screenshot of Nomos Data.",
+    coverAlt: "Nomos Data home page, with the agent marketplace and recent runs.",
   },
   {
     slug: "liberators",
