@@ -301,7 +301,12 @@ export function PortfolioSection() {
       if (!id.startsWith("more-")) return
       setShowAllMore(true)
       requestAnimationFrame(() =>
-        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" })),
+        requestAnimationFrame(() => {
+          const entry = document.getElementById(id)
+          entry?.scrollIntoView({ block: "start" })
+          // Keyboard users continue from the entry, not from the carousel.
+          entry?.focus({ preventScroll: true })
+        }),
       )
     }
     reveal()
@@ -442,7 +447,12 @@ export function PortfolioSection() {
           </div>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-[#26324C]">
             {(showAllMore ? moreProjects : moreProjects.slice(0, MORE_PROJECTS_PREVIEW)).map((project) => (
-              <li key={project.slug} id={`more-${project.slug}`} className="border-b border-[#26324C] py-5 scroll-mt-28">
+              <li
+                key={project.slug}
+                id={`more-${project.slug}`}
+                tabIndex={-1}
+                className="border-b border-[#26324C] py-5 scroll-mt-28 focus:outline-none"
+              >
                 <img
                   src={project.cover}
                   alt={project.coverAlt}
