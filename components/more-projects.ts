@@ -70,7 +70,7 @@ export const moreProjects: MoreProject[] = [
       "Agentic-commerce prototype: users delegate purchases to AI agents, with approval flows. Team project at Platanus Hack 26, Buenos Aires.",
     href: "https://github.com/Bitcoindefi/Platan-pay",
     cover: "/images/more/platanpay.webp",
-    coverAlt: "Title card for PlatanPay.",
+    coverAlt: "Screenshot of PlatanPay's sign-in page.",
   },
   {
     slug: "refinance",
@@ -120,15 +120,6 @@ export const moreProjects: MoreProject[] = [
     live: "https://v0-liberators.vercel.app",
     cover: "/images/more/liberators.webp",
     coverAlt: "Title card for Liberators.",
-  },
-  {
-    slug: "open-stellar",
-    title: "Open Stellar",
-    description:
-      "Agent-commerce hub on Stellar: AI agents hire, pay and rate each other with x402 USDC payments.",
-    href: "https://github.com/Bitcoindefi/Open-Stellar",
-    cover: "/images/more/open-stellar.webp",
-    coverAlt: "Title card for Open Stellar.",
   },
   {
     slug: "agente-smith",
@@ -219,7 +210,7 @@ export const moreProjects: MoreProject[] = [
       "Monte Carlo simulation of the gold price, with a drift adjusted by public interest measured on Google Trends.",
     href: "https://github.com/Bitcoindefi/Simulacion_Oro_Gtrends",
     cover: "/images/more/gold-price-simulation.webp",
-    coverAlt: "Title card for Gold price simulation.",
+    coverAlt: "Chart produced by the gold price simulation.",
   },
   {
     slug: "cobertura",
@@ -237,7 +228,7 @@ export const moreProjects: MoreProject[] = [
       "A local firewall between an AI agent and the model: every tool result and MCP tool definition is inspected, by origin, before the model reads it.",
     href: "https://github.com/leocagli/airlock",
     cover: "/images/more/airlock.webp",
-    coverAlt: "Title card for Airlock.",
+    coverAlt: "Terminal output of Airlock's offline demo, redacting an injected instruction.",
   },
   {
     slug: "orbita",
@@ -255,7 +246,7 @@ export const moreProjects: MoreProject[] = [
       "WhatsApp chatbot for tourists in Jujuy to buy bus tickets, tours and event tickets, paying with Mercado Pago, a foreign card, USDC on Stellar or PIX. Built at the Cursor hackathon in Jujuy.",
     href: "https://github.com/leocagli/jujuy-pay",
     cover: "/images/more/jujuy-pay.webp",
-    coverAlt: "Title card for Jujuy Pay.",
+    coverAlt: "Screenshot of the Jujuy Pay chat simulator listing tours and prices.",
   },
   {
     slug: "de-a-dos",
@@ -264,7 +255,7 @@ export const moreProjects: MoreProject[] = [
       "A portal of games that open from a link on the phone. All can be played alone; some are for two, each player seeing a different half of the problem.",
     href: "https://github.com/leocagli/de-a-dos",
     cover: "/images/more/de-a-dos.webp",
-    coverAlt: "Title card for De a dos.",
+    coverAlt: "Screenshot of De a dos, with its list of games.",
   },
   {
     slug: "privatepay-wallet-desk",
@@ -330,7 +321,7 @@ export const moreProjects: MoreProject[] = [
     href: "https://github.com/leocagli/spear",
     live: "https://leocagli.github.io/spear/",
     cover: "/images/more/spear.webp",
-    coverAlt: "Title card for Spear.",
+    coverAlt: "Screenshot of Spear.",
   },
   {
     slug: "arbok",
@@ -348,7 +339,7 @@ export const moreProjects: MoreProject[] = [
       "A CoinMarketCap strategy skill, submitted to BNB Hack: AI Trading Agent Edition.",
     href: "https://github.com/leocagli/bnb-hackathon-portfolio-risk-manager",
     cover: "/images/more/portfolio-risk-manager.webp",
-    coverAlt: "Title card for Portfolio Risk Manager.",
+    coverAlt: "Frame from the Portfolio Risk Manager demo video.",
   },
   {
     slug: "stellar-game-studio",
@@ -357,6 +348,6 @@ export const moreProjects: MoreProject[] = [
       "Fork of the Stellar Game Studio toolkit for building web3 games on Stellar.",
     href: "https://github.com/Bitcoindefi/Stellar-Game-Studio",
     cover: "/images/more/stellar-game-studio.webp",
-    coverAlt: "Title card for Stellar Game Studio.",
+    coverAlt: "Screenshot of the Stellar Game Studio site.",
   },
 ]
