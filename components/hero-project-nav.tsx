@@ -4,8 +4,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Pointer
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { ProjectNavLinks } from "@/components/project-nav-links"
 import { shouldUseMotion } from "@/components/three-ux/env"
+import { moreProjects } from "@/components/more-projects"
 
-const PROJECTS = [
+type CarouselProject = { href: string; label: string; src: string; alt: string }
+
+// The featured projects, each with its own card further down the page.
+const FEATURED: CarouselProject[] = [
   {
     href: "#cosmos-pay",
     label: "Cosmos Pay",
@@ -60,7 +64,19 @@ const PROJECTS = [
     src: "/images/argentina-dev-logo.webp",
     alt: "Argentina.dev logo on a blue sky with clouds.",
   },
-] as const
+]
+
+// The carousel shows every project: the featured ones first, then the rest,
+// which link to their entry in the "More projects" list.
+const PROJECTS: CarouselProject[] = [
+  ...FEATURED,
+  ...moreProjects.map((project) => ({
+    href: `#more-${project.slug}`,
+    label: project.title,
+    src: project.cover,
+    alt: project.coverAlt,
+  })),
+]
 
 const N = PROJECTS.length
 
@@ -78,7 +94,7 @@ function shortestOffset(i: number, active: number) {
 function ProjectGrid() {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-      {PROJECTS.map((project) => (
+      {FEATURED.map((project) => (
         <a
           key={project.href}
           href={project.href}
@@ -96,6 +112,18 @@ const DOT_ON = "w-7 bg-[#F5C451]"
 const DOT_OFF = "w-2.5 bg-white/70"
 
 function Dots({ active, onPick }: { active: number; onPick: (i: number) => void }) {
+  // With this many projects a row of dots is unreadable: show the position instead.
+  if (N > 12) {
+    return (
+      <p className="mt-3 text-center text-sm text-[#B3C1D5] tabular-nums" aria-live="polite">
+        <span className="font-semibold text-white">{PROJECTS[active].label}</span>
+        <span className="mx-2 text-[#4A5A7A]" aria-hidden="true">
+          |
+        </span>
+        {active + 1} of {N}
+      </p>
+    )
+  }
   return (
     <div className="flex justify-center gap-2 mt-3">
       {PROJECTS.map((project, i) => (
@@ -202,6 +230,8 @@ function ProjectCoverflow() {
   const tiltRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const [active, setActive] = useState(0)
+  // Covers load only near the card in view; once loaded they stay.
+  const loaded = useRef(new Set<number>())
   const st = useRef({
     angle: 0,
     target: 0,
@@ -213,6 +243,7 @@ function ProjectCoverflow() {
     last: 0,
     drag: null as { startX: number; startAngle: number; moved: boolean } | null,
     dragged: false,
+    over: 0,
   })
 
   const paint = useCallback(() => {
@@ -277,6 +308,7 @@ function ProjectCoverflow() {
     (i: number) => {
       const next = wrapIndex(i)
       st.current.target = next
+      st.current.over = next
       setActive(next)
       run()
     },
@@ -300,6 +332,11 @@ function ProjectCoverflow() {
       }
       if (s.drag.moved) {
         s.angle = s.drag.startAngle - dx / SPACING
+        const over = wrapIndex(Math.round(s.angle))
+        if (over !== s.over) {
+          s.over = over
+          setActive(over)
+        }
         run()
       }
       return
@@ -360,13 +397,18 @@ function ProjectCoverflow() {
                 className="absolute left-1/2 top-[46%] w-[300px] -ml-[150px] -mt-[104px] card-glass rounded-[12px] overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.35)] will-change-transform"
                 aria-current={active === i ? "true" : undefined}
               >
-                <img
-                  src={project.src}
-                  alt={project.alt}
-                  decoding="async"
-                  draggable={false}
-                  className="w-full h-[168px] object-cover object-center pointer-events-none"
-                />
+                {Math.abs(shortestOffset(i, active)) <= 4 || loaded.current.has(i) ? (
+                  <img
+                    src={project.src}
+                    alt={project.alt}
+                    decoding="async"
+                    draggable={false}
+                    onLoad={() => loaded.current.add(i)}
+                    className="w-full h-[168px] object-cover object-center pointer-events-none"
+                  />
+                ) : (
+                  <div className="w-full h-[168px] bg-[#1A2740]" aria-hidden="true" />
+                )}
                 <p className="text-base font-bold text-center py-2 px-2 text-white">{project.label}</p>
               </a>
             ))}
