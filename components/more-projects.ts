@@ -41,7 +41,7 @@ export const moreProjects: MoreProject[] = [
     href: "https://github.com/Bitcoindefi/martiall",
     live: "https://martiall.vercel.app",
     cover: "/images/more/martiall.webp",
-    coverAlt: "Screenshot of Martiall.",
+    coverAlt: "Martiall training screen: the animated coach throws a jab, shown from the diagonal and from the front.",
   },
   {
     slug: "open-stellar-passport",
