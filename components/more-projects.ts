@@ -106,9 +106,9 @@ export const moreProjects: MoreProject[] = [
     slug: "nomos-data",
     title: "Nomos Data",
     description:
-      "Marketplace of AI agents and models: give it a goal and it splits the work into subtasks, sends each one to the cheapest model that can do it well, and stores every run on Arkiv as verifiable receipts.",
+      "Marketplace of AI agents, cloud and local: give it a goal and it splits the work into subtasks, sends each one to the cheapest agent that can do it well (a hosted Claude model or an open model on a phone or laptop), and stores every run on Arkiv as verifiable receipts.",
     href: "https://github.com/Bitcoindefi/nomos-data",
-    live: "https://nomosdata.vercel.app",
+    live: "https://nomos-data.vercel.app",
     cover: "/images/more/nomos-data.webp",
     coverAlt: "Nomos Data home page, with the agent marketplace and recent runs.",
   },
