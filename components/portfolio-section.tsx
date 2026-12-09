@@ -328,7 +328,7 @@ const moreProjects: MoreProject[] = [
     description:
       "Visual smart-contract builder: snap blocks together and deploy to Stellar (Soroban) or to EVM chains. As Tralala Contracts it was Top 5 at Meridian Rio.",
     href: "https://github.com/Bitcoindefi/tralalero-contracts",
-    live: "https://bitcoindefi.github.io/tralalero-contracts/",
+    live: "https://tralala-contracts-gray.vercel.app",
   },
   {
     title: "PlatanPay",
@@ -362,7 +362,6 @@ const moreProjects: MoreProject[] = [
     description:
       "Execution ledger for AI teams on Arkiv: every agent run is stored as queryable records and receipts instead of staying in app logs.",
     href: "https://github.com/Bitcoindefi/nomos-data",
-    live: "https://nomosdata.vercel.app",
   },
   {
     title: "Liberators",
