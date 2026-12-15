@@ -60,7 +60,7 @@ const profilePhotos = [
 
 const statusItems = [
   "Open to work",
-  "Remote",
+  "Open to relocation",
   "UTC-3",
   "Spanish native",
   "English professional",
@@ -95,15 +95,13 @@ export function HeroSection() {
           transition={{ duration: 0.6 }}
         >
           <h1 className="text-[40px] leading-[43px] md:text-[68px] font-extrabold md:leading-[70px] text-white tracking-[-0.035em] text-on-sky">
-            I build products, analyze{" "}
-            data and automate work with{" "}
-            AI.
+            Product &amp; Developer Relations
           </h1>
 
           <p className="text-[#0C1220] text-[16px] md:text-[18px] font-medium leading-[28px] md:leading-[30px] max-w-xl">
-            I&apos;m Leonardo Cagliero, from Salta, Argentina. I founded Cosmos Pay and Argentina.dev. About 5 years of
-            work experience in finance, payments and logistics. Open to junior Product, Data Analyst and AI Automation
-            roles. Remote, LatAm or global.
+            I&apos;m Leonardo Cagliero, based in Salta, Argentina. I build products across payments and games and grow
+            developer communities. I founded Cosmos Pay and Argentina.dev and have about five years of experience
+            in finance, payments, and logistics.
           </p>
 
           <div className="flex flex-wrap gap-2">

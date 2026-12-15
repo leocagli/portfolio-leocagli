@@ -25,14 +25,14 @@ const montserrat = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://leocagli.com"),
-  title: "Leonardo Cagliero | Product, Data and AI Automation",
+  title: "Leonardo Cagliero | Product & Developer Relations",
   description:
-    "Leonardo Cagliero, from Salta, Argentina. I build products, analyze data and automate work with AI. Founder of Cosmos Pay and Argentina.dev. Open to junior Product, Data Analyst and AI Automation roles.",
+    "Leonardo Cagliero. Product and Developer Relations across payments, games, and developer communities. Based in Argentina. Open to relocation.",
   authors: [{ name: "Leonardo Cagliero", url: "https://github.com/leocagli" }],
   openGraph: {
-    title: "Leonardo Cagliero | Product, Data and AI Automation",
+    title: "Leonardo Cagliero | Product & Developer Relations",
     description:
-      "I build products, analyze data and automate work with AI. Founder of Cosmos Pay and Argentina.dev. Open to junior Product, Data Analyst and AI Automation roles.",
+      "Product and Developer Relations across payments, games, and developer communities. Based in Argentina. Open to relocation.",
     url: "https://leocagli.com",
     siteName: "Leonardo Cagliero",
     images: [{ url: "/images/profile.jpeg", width: 800, height: 800, alt: "Leonardo Cagliero" }],
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Leonardo Cagliero | Product, Data and AI Automation",
+    title: "Leonardo Cagliero | Product & Developer Relations",
     description:
-      "I build products, analyze data and automate work with AI. Founder of Cosmos Pay and Argentina.dev.",
+      "Product and Developer Relations across payments, games, and developer communities. Based in Argentina. Open to relocation.",
     creator: "@leocagli",
     images: ["/images/profile.jpeg"],
   },
