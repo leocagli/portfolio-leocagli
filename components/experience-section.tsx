@@ -87,7 +87,7 @@ export function ExperienceSection() {
               retail.
             </p>
             <p className="text-white font-semibold text-base md:text-lg">
-              Open to junior Product, Data Analyst and AI Automation roles.
+              Open to Product and Developer Relations roles.
             </p>
           </motion.div>
 

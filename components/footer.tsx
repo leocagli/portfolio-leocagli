@@ -35,8 +35,7 @@ export function Footer() {
             <div>
               <span className="text-xl font-bold block mb-4">Leonardo Cagliero</span>
               <p className="text-gray-400 mb-6 text-sm leading-relaxed">
-                Product, Data and AI Automation. From Salta, Argentina. Open to junior Product, Data Analyst and AI
-                Automation roles.
+                Product &amp; Developer Relations. Based in Argentina. Open to relocation.
               </p>
               <div className="flex gap-3">
                 <a
