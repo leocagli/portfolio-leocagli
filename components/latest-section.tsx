@@ -32,7 +32,7 @@ const latest: LatestItem[] = [
     date: "Dec 2026",
     text: "Argentina.dev site relaunched: network map, community directory and automatic events.",
     color: "bg-[#74ACDF]",
-    href: "https://argentinadev.vercel.app",
+    href: "https://argentinadev.com",
     linkLabel: "Open the site",
     external: true,
   },
