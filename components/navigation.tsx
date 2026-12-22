@@ -53,12 +53,12 @@ export function Navigation() {
 
   return (
     <div className="sticky top-0 z-50 bg-[#0C1220] border-b border-[#26324C] px-4">
-      <nav className="flex items-center justify-between gap-2 sm:gap-4 py-3 max-w-7xl 2xl:max-w-[1500px] mx-auto">
+      <nav className="flex items-center justify-between gap-2 sm:gap-4 py-3 max-w-7xl min-[1600px]:max-w-[1500px] mx-auto">
         <a href={`/${lang}`} className="flex items-baseline flex-shrink-0 text-white">
           <span className="font-display text-[16px] sm:text-[17px] lg:text-lg font-extrabold leading-none tracking-[-0.02em]">
             Leonardo Cagliero
           </span>
-          <Roles lead className="hidden 2xl:inline-flex items-baseline text-[14px] font-medium text-[#B3C1D5]" />
+          <Roles lead className="hidden min-[1600px]:inline-flex items-baseline text-[14px] font-medium text-[#B3C1D5]" />
         </a>
 
         <div className="hidden lg:flex items-center gap-4 xl:gap-5 flex-1 justify-center xl:justify-end xl:pr-2">
@@ -107,7 +107,7 @@ export function Navigation() {
         </div>
       </nav>
 
-      <div className="2xl:hidden flex items-center justify-between gap-3 max-w-7xl mx-auto -mt-1 pb-2.5">
+      <div className="min-[1600px]:hidden flex items-center justify-between gap-3 max-w-7xl mx-auto -mt-1 pb-2.5">
         <p className="text-[clamp(10px,2.95vw,13.5px)] min-[480px]:text-[13.5px] font-medium leading-none text-[#B3C1D5]">
           <Roles className="inline-flex flex-wrap items-baseline gap-y-1.5" />
         </p>
