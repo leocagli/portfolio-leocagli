@@ -70,8 +70,8 @@ const awards: AwardItem[] = [
     color: "bg-[#F59E0B]",
   },
   {
-    title: "Aleph Hackathon",
-    description: { en: "Winner — General Track with Runa", es: "Ganador del track General, con Runa" },
+    title: "Aleph Hackathon 2026",
+    description: { en: "2nd place — General Track with Runa", es: "2.º puesto en el track General, con Runa" },
     icon: Trophy,
     color: "bg-[#8B5CF6]",
   },
