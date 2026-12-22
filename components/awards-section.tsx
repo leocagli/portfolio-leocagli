@@ -78,8 +78,8 @@ const awards: AwardItem[] = [
   {
     title: "Aleph Hackathon 2025",
     description: {
-      en: "Winner — Citrea Track with TrueBlock, a news-verification project",
-      es: "Ganador del track Citrea, con TrueBlock, un proyecto de verificación de noticias",
+      en: "2nd place — Citrea Track with TrueBlock, a news-verification project",
+      es: "2.º puesto en el track Citrea, con TrueBlock, un proyecto de verificación de noticias",
     },
     icon: Trophy,
     color: "bg-[#8B5CF6]",
