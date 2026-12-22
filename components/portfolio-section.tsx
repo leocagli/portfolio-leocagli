@@ -177,7 +177,7 @@ const projects: Project[] = [
         es: "Empezó en el NASA Space Apps Challenge 2025. Lo rehíce como demo en vivo para las clases previas al hackathon NASA Space Apps en UCASAL y UNSa, donde muestra cómo pasar de una idea a un MVP con IA. En español, italiano e inglés.",
       },
     ],
-    tags: [{ en: "Education", es: "Formación" }, "NASA Space Apps", { en: "Exoplanets", es: "Exoplanetas" }, "three.js"],
+    tags: [{ en: "Education", es: "Educación" }, "NASA Space Apps", { en: "Exoplanets", es: "Exoplanetas" }, "three.js"],
     bgColor: "bg-[#334155]",
     tagColor: "bg-[#74ACDF]",
     href: "https://space-tokens.vercel.app",
