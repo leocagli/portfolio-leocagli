@@ -2,71 +2,88 @@
 
 import { motion } from "framer-motion"
 import { useState } from "react"
+import { useLang } from "@/components/lang"
+import type { Text } from "@/lib/i18n"
 
 type Experience = {
-  period: string
-  title: string
+  period: Text
+  title: Text
   company: string
-  description: string
+  description: Text
   color: string
   logo?: string
   href?: string
-  linkLabel?: string
+  linkLabel?: Text
 }
 
 const experiences: Experience[] = [
   {
-    period: "Present",
-    title: "Builder",
+    period: { en: "Present", es: "Actualidad" },
+    title: { en: "Builder", es: "Desarrollador" },
     company: "BA Protege Plus",
-    description: "Current work with Innova Labs and LOTBA. Full story in Projects.",
+    description: {
+      en: "Current work with Innova Labs and LOTBA. Full story in Projects.",
+      es: "Trabajo actual con Innova Labs y LOTBA. La historia completa está en Proyectos.",
+    },
     color: "bg-[#10B981]",
     href: "#ba-protege-plus",
-    linkLabel: "See BA Protege Plus",
+    linkLabel: { en: "See BA Protege Plus", es: "Ver BA Protege Plus" },
   },
   {
-    period: "Mar 2025 - Present",
-    title: "Founder",
+    period: { en: "Mar 2025 - Present", es: "Mar. 2025 - Actualidad" },
+    title: { en: "Founder", es: "Fundador" },
     company: "Cosmos Pay",
-    description: "Founder. Full story in Projects.",
+    description: { en: "Founder. Full story in Projects.", es: "Fundador. La historia completa está en Proyectos." },
     color: "bg-[#FF6B7A]",
     logo: "/logos/cosmos-icon.jpeg",
     href: "#cosmos-pay",
-    linkLabel: "See Cosmos Pay",
+    linkLabel: { en: "See Cosmos Pay", es: "Ver Cosmos Pay" },
   },
   {
-    period: "2026 - Present",
-    title: "Founder / Retail Multicategory Store",
+    period: { en: "2026 - Present", es: "2026 - Actualidad" },
+    title: { en: "Founder / Retail Multicategory Store", es: "Fundador / Comercio multirrubro" },
     company: "El Depo",
-    description:
-      "Multicategory retail business focused on technology, gadgets, bazaar products, tools and office supplies.",
+    description: {
+      en: "Multicategory retail business in Jujuy focused on technology, gadgets, bazaar products, tools and office supplies.",
+      es: "Comercio multirrubro en Jujuy: tecnología, gadgets, bazar, herramientas y artículos de oficina.",
+    },
     color: "bg-[#10B981]",
   },
   {
     period: "2023 - 2024",
-    title: "Logistics Analyst / Supervisor",
+    title: { en: "Logistics Analyst / Supervisor", es: "Analista logístico / Supervisor" },
     company: "Food Packaging",
-    description: "Distribution route control, logistics reporting, KPI analysis and process optimization.",
+    description: {
+      en: "Distribution route control, logistics reporting, KPI analysis and process optimization.",
+      es: "Control de rutas de distribución, reportes logísticos, análisis de KPI y optimización de procesos.",
+    },
     color: "bg-[#F5C451]",
   },
   {
     period: "2022 - 2023",
-    title: "Financial Analyst / Payments",
+    title: { en: "Financial Analyst / Payments", es: "Analista financiero / Pagos" },
     company: "Congress Rental",
-    description: "Payment orders, tax withholdings, VAT, banking reconciliations, ERP systems and external audits.",
+    description: {
+      en: "Payment orders, tax withholdings, VAT, banking reconciliations, ERP systems and external audits.",
+      es: "Órdenes de pago, retenciones impositivas, IVA, conciliaciones bancarias, sistemas ERP y auditorías externas.",
+    },
     color: "bg-[#6366F1]",
   },
   {
-    period: "2017 - Present",
-    title: "Retail Business Owner",
+    period: { en: "2017 - Present", es: "2017 - Actualidad" },
+    title: { en: "Retail Business Owner", es: "Propietario de comercio minorista" },
     company: "Nature & Fitness",
-    description: "Retail operations, supplier coordination, customer-facing commerce and business administration.",
+    description: {
+      en: "My own shop in Jujuy: retail operations, supplier coordination, customer-facing commerce and business administration.",
+      es: "Comercio propio en Jujuy: operación diaria, relación con proveedores, atención al público y administración.",
+    },
     color: "bg-[#EC4899]",
   },
 ]
 
 export function ExperienceSection() {
   const [showAll, setShowAll] = useState(false)
+  const { t } = useLang()
 
   return (
     <section id="experience" className="bg-transparent py-16 md:py-24">
@@ -80,14 +97,19 @@ export function ExperienceSection() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 md:mb-8 leading-[1.3] text-on-terrain">
-              Take a look at my experience
+              {t({ en: "Take a look at my experience", es: "Mirá mi experiencia" })}
             </h2>
             <p className="text-gray-400 mb-6 leading-relaxed text-base md:text-lg">
-              About 5 years of work experience in finance, payments and logistics, plus founding work in payments and
-              retail.
+              {t({
+                en: "About 5 years of work experience in finance, payments and logistics, plus founding work in payments and retail.",
+                es: "Unos 5 años de experiencia laboral en finanzas, pagos y logística, además de mis propios emprendimientos en pagos y comercio.",
+              })}
             </p>
             <p className="text-white font-semibold text-base md:text-lg">
-              Open to Product and Developer Relations roles.
+              {t({
+                en: "Open to Product and Developer Relations roles.",
+                es: "Abierto a puestos de Producto y Developer Relations.",
+              })}
             </p>
           </motion.div>
 
@@ -104,11 +126,11 @@ export function ExperienceSection() {
                 <div className="card-glass rounded-[14px] h-full">
                 <div className="flex items-center justify-between mb-4 md:mb-6 pt-6 md:pt-8 px-6 md:px-8">
                   <div className="text-base md:text-[22px] leading-tight md:leading-[34px] font-bold text-white">
-                    {exp.period}
+                    {t(exp.period)}
                   </div>
                   {exp.logo ? (
                     <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 shadow-lg overflow-hidden">
-                      <img src={exp.logo} alt={`${exp.company} logo`} className="w-full h-full object-cover" />
+                      <img src={exp.logo} alt={t({ en: `${exp.company} logo`, es: `Logo de ${exp.company}` })} className="w-full h-full object-cover" />
                     </div>
                   ) : (
                     <div
@@ -123,18 +145,18 @@ export function ExperienceSection() {
 
                 <div className="px-6 md:px-8 pb-6 md:pb-8">
                   <h3 className="text-xl md:text-[24px] leading-tight md:leading-[32px] font-bold text-white mb-1">
-                    {exp.title}
+                    {t(exp.title)}
                   </h3>
                   <p className="text-[#74ACDF] font-bold mb-2">{exp.company}</p>
                   <p className="text-slate-300 text-base md:text-[18px] leading-relaxed md:leading-[28px]">
-                    {exp.description}
+                    {t(exp.description)}
                   </p>
                   {exp.href && (
                     <a
                       href={exp.href}
                       className="inline-flex items-center gap-1 text-[#74ACDF] font-semibold mt-3 text-sm md:text-base"
                     >
-                      {exp.linkLabel ?? "See project"}
+                      {t(exp.linkLabel ?? { en: "See project", es: "Ver proyecto" })}
                     </a>
                   )}
                 </div>
@@ -147,7 +169,9 @@ export function ExperienceSection() {
                 onClick={() => setShowAll(!showAll)}
                 className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] font-semibold px-8 py-3 rounded-[10px] transition-all"
               >
-                {showAll ? "Show less" : "See full history"}
+                {showAll
+                  ? t({ en: "Show less", es: "Ver menos" })
+                  : t({ en: "See full history", es: "Ver toda mi trayectoria" })}
               </button>
             </div>
           </div>

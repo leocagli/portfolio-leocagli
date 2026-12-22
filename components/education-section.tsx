@@ -3,76 +3,85 @@
 import { BookOpen, CheckCircle } from "lucide-react"
 import { motion } from "framer-motion"
 import { useState } from "react"
+import { useLang } from "@/components/lang"
+import type { Text } from "@/lib/i18n"
 
 type Education = {
-  title: string
-  institution: string
-  period: string
-  status: string
+  title: Text
+  institution: Text
+  period: Text
+  status: Text
   inProgress: boolean
 }
 
 const education: Education[] = [
   {
-    title: "Bachelor's Degree in Business Administration",
+    title: { en: "Bachelor's Degree in Business Administration", es: "Licenciatura en Administración de Empresas" },
     institution: "UCASAL",
-    period: "Mar 2018 - 2027",
-    status: "45/49 courses completed",
+    period: { en: "Mar 2018 - 2027", es: "Mar. 2018 - 2027" },
+    status: { en: "45/49 courses completed", es: "45 de 49 materias aprobadas" },
     inProgress: true,
   },
   {
     title: "Machine Learning",
-    institution: "Talento Tech / Buenos Aires City Government",
-    period: "Completed July 2026",
-    status: "Python, scikit-learn, model evaluation, data preprocessing, applied ML workflows",
+    institution: {
+      en: "Talento Tech / Buenos Aires City Government",
+      es: "Talento Tech / Gobierno de la Ciudad de Buenos Aires",
+    },
+    period: { en: "Completed July 2026", es: "Finalizado en julio de 2026" },
+    status: {
+      en: "Python, scikit-learn, model evaluation, data preprocessing, applied ML workflows",
+      es: "Python, scikit-learn, evaluación de modelos, preprocesamiento de datos, flujos de ML aplicado",
+    },
     inProgress: false,
   },
   {
-    title: "Back Office for Capital Markets",
+    title: { en: "Back Office for Capital Markets", es: "Back Office para Mercado de Capitales" },
     institution: "Bolsa de Comercio de Buenos Aires",
     period: "",
-    status: "Completed",
+    status: { en: "Completed", es: "Finalizado" },
     inProgress: false,
   },
   {
-    title: "Excel Advanced + Power BI + SQL",
+    title: { en: "Excel Advanced + Power BI + SQL", es: "Excel avanzado + Power BI + SQL" },
     institution: "BA Multiplica / UTN",
     period: "",
-    status: "Completed",
+    status: { en: "Completed", es: "Finalizado" },
     inProgress: false,
   },
   {
     title: "Big Data",
     institution: "Gob.ar",
     period: "",
-    status: "Completed",
+    status: { en: "Completed", es: "Finalizado" },
     inProgress: false,
   },
   {
     title: "Python",
     institution: "UTN",
     period: "",
-    status: "Completed",
+    status: { en: "Completed", es: "Finalizado" },
     inProgress: false,
   },
   {
     title: "Ethereum Developer Pack",
     institution: "ETH Kipu / UCEMA / Ethereum Argentina",
     period: "",
-    status: "Completed",
+    status: { en: "Completed", es: "Finalizado" },
     inProgress: false,
   },
   {
     title: "0 to dApp with Stellar + Rust",
-    institution: "Odisea Labs / Stellar ecosystem",
+    institution: { en: "Odisea Labs / Stellar ecosystem", es: "Odisea Labs / Ecosistema Stellar" },
     period: "",
-    status: "Completed",
+    status: { en: "Completed", es: "Finalizado" },
     inProgress: false,
   },
 ]
 
 export function EducationSection() {
   const [showAll, setShowAll] = useState(false)
+  const { t } = useLang()
 
   return (
     <section id="education" className="bg-transparent py-16 md:py-24">
@@ -86,7 +95,7 @@ export function EducationSection() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4 text-on-terrain">
-              Education &amp; certificates
+              {t({ en: "Education & certificates", es: "Formación y certificados" })}
             </h2>
           </motion.div>
 
@@ -111,13 +120,13 @@ export function EducationSection() {
                     )}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-white mb-1">{item.title}</h3>
-                    <p className="text-[#74ACDF] font-semibold text-sm mb-1">{item.institution}</p>
-                    {item.period && <p className="text-slate-300 text-sm mb-2">{item.period}</p>}
+                    <h3 className="text-lg font-bold text-white mb-1">{t(item.title)}</h3>
+                    <p className="text-[#74ACDF] font-semibold text-sm mb-1">{t(item.institution)}</p>
+                    {item.period && <p className="text-slate-300 text-sm mb-2">{t(item.period)}</p>}
                     <span
                       className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${item.inProgress ? "bg-[#F5C451]/10 text-[#F5C451]" : "bg-[#74ACDF]/10 text-[#74ACDF]"}`}
                     >
-                      {item.status}
+                      {t(item.status)}
                     </span>
                   </div>
                 </div>
@@ -129,7 +138,9 @@ export function EducationSection() {
               onClick={() => setShowAll(!showAll)}
               className="bg-[#F5C451] text-[#0C1220] hover:bg-[#FAD67E] font-semibold px-8 py-3 rounded-[10px] transition-all"
             >
-              {showAll ? "Show less" : "See all education"}
+              {showAll
+                ? t({ en: "Show less", es: "Ver menos" })
+                : t({ en: "See all education", es: "Ver toda mi formación" })}
             </button>
           </div>
         </div>

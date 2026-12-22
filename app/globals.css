@@ -4,6 +4,12 @@
 html {
   scroll-padding-top: 6rem;
 }
+/* Phones: the header is taller, with the language switch on its second row. */
+@media (max-width: 479px) {
+  html {
+    scroll-padding-top: 7.25rem;
+  }
+}
 
 @custom-variant dark (&:is(.dark *));
 

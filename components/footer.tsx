@@ -2,18 +2,20 @@
 
 import { Linkedin, Github, Twitter, Mail } from "lucide-react"
 import { motion } from "framer-motion"
+import { useLang } from "@/components/lang"
+import type { Text } from "@/lib/i18n"
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "#latest", label: "Latest" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#awards", label: "Awards" },
-  { href: "#talks", label: "Talks" },
-  { href: "#education", label: "Education" },
+const navLinks: { href: string; label: Text }[] = [
+  { href: "#top", label: { en: "Home", es: "Inicio" } },
+  { href: "#latest", label: { en: "Latest", es: "Novedades" } },
+  { href: "#experience", label: { en: "Experience", es: "Experiencia" } },
+  { href: "#projects", label: { en: "Projects", es: "Proyectos" } },
+  { href: "#awards", label: { en: "Awards", es: "Premios" } },
+  { href: "#talks", label: { en: "Talks", es: "Charlas" } },
+  { href: "#education", label: { en: "Education", es: "Formación" } },
 ]
 
-const projectLinks = [
+const projectLinks: { href: string; label: Text }[] = [
   { href: "https://cosmospay.lat", label: "cosmospay.lat" },
   { href: "https://cosmosapp.lat", label: "cosmosapp.lat" },
   { href: "#projects", label: "Argentina.dev" },
@@ -22,10 +24,11 @@ const projectLinks = [
   { href: "https://space-tokens.vercel.app", label: "Space Tokens" },
   { href: "https://github.com/Bitcoindefi/runa", label: "Runa" },
   { href: "https://github.com/Bitcoindefi/agentic-city", label: "Agentic City" },
-  { href: "https://github.com/Bitcoindefi", label: "More on GitHub" },
+  { href: "https://github.com/Bitcoindefi", label: { en: "More on GitHub", es: "Más en GitHub" } },
 ]
 
 export function Footer() {
+  const { t } = useLang()
   return (
     <footer className="bg-black/50 backdrop-blur-md text-white py-12 md:py-16 border-t border-white/10">
       <div className="container mx-auto px-4">
@@ -35,7 +38,10 @@ export function Footer() {
             <div>
               <span className="text-xl font-bold block mb-4">Leonardo Cagliero</span>
               <p className="text-gray-400 mb-6 text-sm leading-relaxed">
-                Product &amp; Developer Relations. Based in Argentina. Open to relocation.
+                {t({
+                  en: "Product & Developer Relations. Based in Argentina. Open to relocation.",
+                  es: "Producto y Developer Relations. Desde Argentina, con disponibilidad para mudarme.",
+                })}
               </p>
               <div className="flex gap-3">
                 <a
@@ -68,7 +74,7 @@ export function Footer() {
                 <a
                   href="mailto:leocagli@gmail.com"
                   className="w-10 h-10 bg-[#1A2740] border border-[#26324C] rounded-full flex items-center justify-center hover:border-[#74ACDF] transition-colors"
-                  aria-label="Email"
+                  aria-label={t({ en: "Email", es: "Correo" })}
                 >
                   <Mail className="w-5 h-5" />
                 </a>
@@ -76,12 +82,12 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-bold mb-4">Navigation</h3>
+              <h3 className="font-bold mb-4">{t({ en: "Navigation", es: "Navegación" })}</h3>
               <ul className="space-y-2 text-gray-400 text-sm">
                 {navLinks.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href + t(link.label)}>
                     <a href={link.href} className="hover:text-white transition-colors">
-                      {link.label}
+                      {t(link.label)}
                     </a>
                   </li>
                 ))}
@@ -89,17 +95,17 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-bold mb-4">Projects</h3>
+              <h3 className="font-bold mb-4">{t({ en: "Projects", es: "Proyectos" })}</h3>
               <ul className="space-y-2 text-gray-400 text-sm">
                 {projectLinks.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href + t(link.label)}>
                     <a
                       href={link.href}
                       target={link.href.startsWith("http") ? "_blank" : undefined}
                       rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="hover:text-white transition-colors"
                     >
-                      {link.label}
+                      {t(link.label)}
                     </a>
                   </li>
                 ))}
@@ -107,7 +113,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-bold mb-4">Contact</h3>
+              <h3 className="font-bold mb-4">{t({ en: "Contact", es: "Contacto" })}</h3>
               <ul className="space-y-3 text-gray-400 text-sm">
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4" />
@@ -159,7 +165,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p>Built from Salta, Argentina.</p>
+            <p>{t({ en: "Built from Salta, Argentina.", es: "Hecho desde Salta, Argentina." })}</p>
           </motion.div>
         </div>
       </div>
