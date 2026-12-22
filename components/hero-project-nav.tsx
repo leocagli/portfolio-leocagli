@@ -5,8 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { ProjectNavLinks } from "@/components/project-nav-links"
 import { shouldUseMotion } from "@/components/three-ux/env"
 import { moreProjects } from "@/components/more-projects"
+import { useLang } from "@/components/lang"
+import type { Text } from "@/lib/i18n"
 
-type CarouselProject = { href: string; label: string; src: string; alt: string }
+type CarouselProject = { href: string; label: Text; src: string; alt: Text }
 
 // The featured projects, each with its own card further down the page.
 const FEATURED: CarouselProject[] = [
@@ -14,55 +16,79 @@ const FEATURED: CarouselProject[] = [
     href: "#cosmos-pay",
     label: "Cosmos Pay",
     src: "/images/cosmos-pay-banner.webp",
-    alt: "Official Cosmos Pay banner: A simpler way to move your digital world.",
+    alt: {
+      en: "Official Cosmos Pay banner: A simpler way to move your digital world.",
+      es: "Banner oficial de Cosmos Pay: una forma más simple de mover tu mundo digital.",
+    },
   },
   {
     href: "#ba-protege-plus",
     label: "BA Protege Plus",
     src: "/images/ba-protege-plus-thumb.webp",
-    alt: "BA Protege Plus app: blocking a site and sending a suggestion, from the project video.",
+    alt: {
+      en: "BA Protege Plus app: blocking a site and sending a suggestion, from the project video.",
+      es: "App BA Protege Plus: bloqueo de un sitio y envío de una sugerencia, en el video del proyecto.",
+    },
   },
   {
     href: "#katsociety",
     label: "Katsociety",
     src: "/images/katsociety-cover.webp",
-    alt: "Katsociety title screen: paper kittens walking through their town.",
+    alt: {
+      en: "Katsociety title screen: paper kittens walking through their town.",
+      es: "Pantalla de inicio de Katsociety: gatitos de papel paseando por su pueblo.",
+    },
   },
   {
     href: "#space-tokens",
     label: "Space Tokens",
     src: "/images/space-tokens-cover.webp",
-    alt: "Space Tokens title screen: real exoplanet explorer.",
+    alt: {
+      en: "Space Tokens title screen: real exoplanet explorer.",
+      es: "Pantalla de inicio de Space Tokens: explorador de exoplanetas reales.",
+    },
   },
   {
     href: "#stellar-game-hub",
     label: "Stellar Game Hub",
     src: "/images/stellar-game-hub-cover.webp",
-    alt: "Stellar Game Hub: web games from the Stellar ecosystem, played in the browser.",
+    alt: {
+      en: "Stellar Game Hub: web games from the Stellar ecosystem, played in the browser.",
+      es: "Stellar Game Hub: juegos web del ecosistema Stellar para jugar en el navegador.",
+    },
   },
   {
     href: "#medflow",
     label: "MedFlow",
     src: "/images/medflow-logo.webp",
-    alt: "MedFlow logo.",
+    alt: { en: "MedFlow logo.", es: "Logo de MedFlow." },
   },
   {
     href: "#runa",
     label: "Runa",
     src: "/images/runa-game-cover.webp",
-    alt: "Runa gameplay: the hero walking through the 3D city.",
+    alt: {
+      en: "Runa gameplay: the hero walking through the 3D city.",
+      es: "Partida de Runa: el héroe camina por la ciudad 3D.",
+    },
   },
   {
     href: "#agentic-city",
     label: "Agentic City",
     src: "/images/agentic-city-3d-cover.webp",
-    alt: "Agentic City in 3D mode: a low-poly city where each robot is an AI agent.",
+    alt: {
+      en: "Agentic City in 3D mode: a low-poly city where each robot is an AI agent.",
+      es: "Agentic City en modo 3D: una ciudad low-poly donde cada robot es un agente de IA.",
+    },
   },
   {
     href: "#argentina-dev",
     label: "Argentina.dev",
     src: "/images/argentina-dev-logo.webp",
-    alt: "Argentina.dev logo on a blue sky with clouds.",
+    alt: {
+      en: "Argentina.dev logo on a blue sky with clouds.",
+      es: "Logo de Argentina.dev sobre un cielo celeste con nubes.",
+    },
   },
 ]
 
@@ -92,6 +118,7 @@ function shortestOffset(i: number, active: number) {
 }
 
 function ProjectGrid() {
+  const { t } = useLang()
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
       {FEATURED.map((project) => (
@@ -100,8 +127,8 @@ function ProjectGrid() {
           href={project.href}
           className="group card-glass rounded-[12px] overflow-hidden"
         >
-          <img src={project.src} alt={project.alt} className="w-full h-28 md:h-44 object-cover object-center" />
-          <p className="text-sm font-bold text-center py-2 px-2">{project.label}</p>
+          <img src={project.src} alt={t(project.alt)} className="w-full h-28 md:h-44 object-cover object-center" />
+          <p className="text-sm font-bold text-center py-2 px-2">{t(project.label)}</p>
         </a>
       ))}
     </div>
@@ -112,15 +139,16 @@ const DOT_ON = "w-7 bg-[#F5C451]"
 const DOT_OFF = "w-2.5 bg-white/70"
 
 function Dots({ active, onPick }: { active: number; onPick: (i: number) => void }) {
+  const { t } = useLang()
   // With this many projects a row of dots is unreadable: show the position instead.
   if (N > 12) {
     return (
       <p className="mt-3 text-center text-sm text-[#B3C1D5] tabular-nums" aria-live="polite">
-        <span className="font-semibold text-white">{PROJECTS[active].label}</span>
+        <span className="font-semibold text-white">{t(PROJECTS[active].label)}</span>
         <span className="mx-2 text-[#4A5A7A]" aria-hidden="true">
           |
         </span>
-        {active + 1} of {N}
+        {t({ en: `${active + 1} of ${N}`, es: `${active + 1} de ${N}` })}
       </p>
     )
   }
@@ -130,7 +158,7 @@ function Dots({ active, onPick }: { active: number; onPick: (i: number) => void 
         <button
           key={project.href}
           type="button"
-          aria-label={`Show ${project.label}`}
+          aria-label={t({ en: `Show ${t(project.label)}`, es: `Ver ${t(project.label)}` })}
           aria-current={active === i}
           onClick={() => onPick(i)}
           className={`h-2.5 rounded-full border border-white/30 transition-[width,background-color] ${
@@ -149,6 +177,7 @@ function Dots({ active, onPick }: { active: number; onPick: (i: number) => void 
  * row minus half a card) let the first and last card reach the centre at any width.
  */
 function ProjectSnap() {
+  const { t } = useLang()
   const rowRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
@@ -193,7 +222,7 @@ function ProjectSnap() {
       <div
         ref={rowRef}
         role="group"
-        aria-label="Project carousel"
+        aria-label={t({ en: "Project carousel", es: "Carrusel de proyectos" })}
         className="relative flex gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-overflow-scrolling:touch] before:content-[''] before:shrink-0 before:basis-[calc(50%_-_min(39%,170px)_-_0.75rem)] after:content-[''] after:shrink-0 after:basis-[calc(50%_-_min(39%,170px)_-_0.75rem)]"
       >
         {PROJECTS.map((project, i) => (
@@ -204,13 +233,13 @@ function ProjectSnap() {
           >
             <img
               src={project.src}
-              alt={project.alt}
+              alt={t(project.alt)}
               loading={i < 2 ? "eager" : "lazy"}
               decoding="async"
               draggable={false}
               className="w-full aspect-[2/1] object-cover object-center"
             />
-            <p className="text-sm font-bold text-center py-2 px-2 text-white">{project.label}</p>
+            <p className="text-sm font-bold text-center py-2 px-2 text-white">{t(project.label)}</p>
           </a>
         ))}
       </div>
@@ -227,6 +256,7 @@ const SPACING = 236
  * the pointer, and the loop stops as soon as everything has settled.
  */
 function ProjectCoverflow() {
+  const { t } = useLang()
   const tiltRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const [active, setActive] = useState(0)
@@ -400,7 +430,7 @@ function ProjectCoverflow() {
                 {Math.abs(shortestOffset(i, active)) <= 4 || loaded.current.has(i) ? (
                   <img
                     src={project.src}
-                    alt={project.alt}
+                    alt={t(project.alt)}
                     decoding="async"
                     draggable={false}
                     onLoad={() => loaded.current.add(i)}
@@ -409,14 +439,14 @@ function ProjectCoverflow() {
                 ) : (
                   <div className="w-full h-[168px] bg-[#1A2740]" aria-hidden="true" />
                 )}
-                <p className="text-base font-bold text-center py-2 px-2 text-white">{project.label}</p>
+                <p className="text-base font-bold text-center py-2 px-2 text-white">{t(project.label)}</p>
               </a>
             ))}
           </div>
         </div>
         <button
           type="button"
-          aria-label="Previous project"
+          aria-label={t({ en: "Previous project", es: "Proyecto anterior" })}
           onClick={() => go(st.current.target - 1)}
           className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-white/90 border border-white/30 rounded-full shadow-lg"
         >
@@ -424,7 +454,7 @@ function ProjectCoverflow() {
         </button>
         <button
           type="button"
-          aria-label="Next project"
+          aria-label={t({ en: "Next project", es: "Proyecto siguiente" })}
           onClick={() => go(st.current.target + 1)}
           className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-white/90 border border-white/30 rounded-full shadow-lg"
         >
@@ -438,11 +468,27 @@ function ProjectCoverflow() {
 
 type Mode = "grid" | "snap" | "coverflow"
 
+const HINTS: Record<Mode, Text> = {
+  grid: {
+    en: "Open a project to read the full story in one place.",
+    es: "Abrí un proyecto para leer toda su historia en un solo lugar.",
+  },
+  snap: {
+    en: "Swipe through the projects, then open one to read the full story.",
+    es: "Deslizá para ver los proyectos y abrí uno para leer la historia completa.",
+  },
+  coverflow: {
+    en: "Browse the cards, then open a project to read the full story.",
+    es: "Recorré las tarjetas y abrí un proyecto para leer la historia completa.",
+  },
+}
+
 export function HeroProjectNav() {
   // Starts as the plain grid (also what reduced-motion and low-end devices keep),
   // then picks the carousel that suits the input: native swipe on touch screens,
   // the 3D cover flow with a mouse.
   const [mode, setMode] = useState<Mode>("grid")
+  const { t } = useLang()
 
   useEffect(() => {
     if (!shouldUseMotion()) return
@@ -452,13 +498,11 @@ export function HeroProjectNav() {
 
   return (
     <div className="mt-2 md:mt-4">
-      <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-white text-on-terrain">Explore projects</h2>
+      <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-white text-on-terrain">
+        {t({ en: "Explore projects", es: "Explorá los proyectos" })}
+      </h2>
       <p className="text-slate-100 text-sm md:text-base font-medium text-center mb-5 max-w-xl mx-auto text-on-terrain">
-        {mode === "grid"
-          ? "Open a project to read the full story in one place."
-          : mode === "snap"
-            ? "Swipe through the projects, then open one to read the full story."
-            : "Browse the cards, then open a project to read the full story."}
+        {t(HINTS[mode])}
       </p>
 
       {mode === "snap" ? (

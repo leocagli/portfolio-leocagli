@@ -1,3 +1,7 @@
+"use client"
+
+import { useLang } from "@/components/lang"
+
 export const PROJECT_LINKS = [
   { href: "#cosmos-pay", label: "Cosmos Pay" },
   { href: "#ba-protege-plus", label: "BA Protege Plus" },
@@ -11,8 +15,9 @@ export const PROJECT_LINKS = [
 ] as const
 
 export function ProjectNavLinks({ className = "" }: { className?: string }) {
+  const { t } = useLang()
   return (
-    <nav aria-label="Projects" className={`flex flex-wrap justify-center gap-2 ${className}`}>
+    <nav aria-label={t({ en: "Projects", es: "Proyectos" })} className={`flex flex-wrap justify-center gap-2 ${className}`}>
       {PROJECT_LINKS.map((link) => (
         <a
           key={link.href}

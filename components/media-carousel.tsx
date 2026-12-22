@@ -2,17 +2,20 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useState } from "react"
+import { useLang } from "@/components/lang"
+import type { Text } from "@/lib/i18n"
 
 export type MediaSlide = {
   src: string
-  alt: string
-  caption?: string
+  alt: Text
+  caption?: Text
   type?: "image" | "video"
   poster?: string
 }
 
 export function MediaCarousel({ items }: { items: MediaSlide[] }) {
   const [index, setIndex] = useState(0)
+  const { t } = useLang()
   if (!items.length) return null
 
   const item = items[index]
@@ -27,15 +30,16 @@ export function MediaCarousel({ items }: { items: MediaSlide[] }) {
             poster={item.poster}
             controls
             playsInline
+            aria-label={t(item.alt)}
             preload="metadata"
             className="w-full max-h-80 object-cover border border-white/15 rounded-xl bg-black"
           >
-            {item.alt}
+            {t(item.alt)}
           </video>
         ) : (
           <img
             src={item.src}
-            alt={item.alt}
+            alt={t(item.alt)}
             className="w-full max-h-80 object-cover border border-white/15 rounded-xl bg-white"
           />
         )}
@@ -43,7 +47,7 @@ export function MediaCarousel({ items }: { items: MediaSlide[] }) {
           <>
             <button
               type="button"
-              aria-label="Previous media"
+              aria-label={t({ en: "Previous media", es: "Anterior" })}
               onClick={() => setIndex((index - 1 + items.length) % items.length)}
               className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 border border-white/30 rounded-full p-1.5 hover:bg-[#F5C451]"
             >
@@ -51,7 +55,7 @@ export function MediaCarousel({ items }: { items: MediaSlide[] }) {
             </button>
             <button
               type="button"
-              aria-label="Next media"
+              aria-label={t({ en: "Next media", es: "Siguiente" })}
               onClick={() => setIndex((index + 1) % items.length)}
               className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 border border-white/30 rounded-full p-1.5 hover:bg-[#F5C451]"
             >
@@ -60,14 +64,14 @@ export function MediaCarousel({ items }: { items: MediaSlide[] }) {
           </>
         )}
       </div>
-      {item.caption && <p className="text-xs text-slate-300 font-medium mt-2">{item.caption}</p>}
+      {item.caption && <p className="text-xs text-slate-300 font-medium mt-2">{t(item.caption)}</p>}
       {hasMany && (
         <div className="flex justify-center gap-1.5 mt-2">
           {items.map((_, i) => (
             <button
               key={i}
               type="button"
-              aria-label={`Show media ${i + 1}`}
+              aria-label={t({ en: `Show media ${i + 1}`, es: `Ver imagen o video ${i + 1}` })}
               onClick={() => setIndex(i)}
               className={`h-2 w-2 rounded-full border border-white/30 ${i === index ? "bg-white" : "bg-white/30"}`}
             />

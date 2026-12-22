@@ -8,10 +8,13 @@ import { TalksSection } from "@/components/talks-section"
 import { EducationSection } from "@/components/education-section"
 import { Footer } from "@/components/footer"
 import { SkyBackground } from "@/components/sky-background"
+import { LangProvider } from "@/components/lang"
+import { isLang } from "@/lib/i18n"
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
   return (
-    <>
+    <LangProvider initial={isLang(lang) ? lang : "en"}>
       <SkyBackground />
       <main className="relative z-10 min-h-screen">
       <Navigation />
@@ -26,6 +29,6 @@ export default function Home() {
       <Footer />
       </div>
     </main>
-    </>
+    </LangProvider>
   )
 }

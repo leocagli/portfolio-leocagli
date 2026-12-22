@@ -32,6 +32,8 @@ Personal portfolio of **Leonardo Cagliero** — from Salta, Argentina. I build p
 
 `Hero` (photo carousel + image project cards on a light 2.5D track, with a reduced-motion fallback) · `Latest` (short timeline) · `Experience` · `Projects` (one story per project) · `Awards` · `Talks & workshops` · `Education` · `Footer`
 
+The site is in English and Spanish: `/en` and `/es`, with an ENG / ESP switch in the header. `/` shows the language picked before, then Spanish if the browser is in Spanish, and English otherwise (`next.config.mjs`). Copy is written in place as `{ en, es }` pairs and read with `t()` from [`components/lang.tsx`](components/lang.tsx). The CVs are `public/cv/Leonardo-Cagliero-CV-EN.pdf` and `-ES.pdf`; the older address without a language opens the English one.
+
 Each section is a standalone component in [`components/`](components/) — content lives inline as typed arrays, so updating projects/awards is a one-file edit.
 
 ## Development
