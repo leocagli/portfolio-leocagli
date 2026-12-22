@@ -36,7 +36,12 @@ export function LangProvider({ initial, children }: { initial: Lang; children: R
 
   const setLang = useCallback((next: Lang) => {
     document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`
+    if (next === document.documentElement.lang) return
     anchor.current = readingAnchor()
+    // The effect below puts the page back in place; without this, browsers with
+    // scroll anchoring would correct it a second time.
+    document.documentElement.style.setProperty("overflow-anchor", "none")
+    document.body.style.setProperty("overflow-anchor", "none")
     setState(next)
     document.documentElement.lang = next
     document.title = META[next].title
@@ -50,6 +55,13 @@ export function LangProvider({ initial, children }: { initial: Lang; children: R
     const { el, top } = anchor.current
     anchor.current = null
     window.scrollBy({ top: el.getBoundingClientRect().top - top, behavior: "instant" })
+    const frame = requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        document.documentElement.style.removeProperty("overflow-anchor")
+        document.body.style.removeProperty("overflow-anchor")
+      }),
+    )
+    return () => cancelAnimationFrame(frame)
   }, [lang])
 
   const value = useMemo(() => ({ lang, setLang }), [lang, setLang])
