@@ -31,9 +31,9 @@ const experiences: Experience[] = [
   },
   {
     period: { en: "Mar 2025 - Present", es: "Mar. 2025 - Actualidad" },
-    title: { en: "Founder", es: "Fundador" },
+    title: { en: "Co-founder", es: "Cofundador" },
     company: "Cosmos Pay",
-    description: { en: "Founder. Full story in Projects.", es: "Fundador. La historia completa está en Proyectos." },
+    description: { en: "Co-founder. Full story in Projects.", es: "Cofundador. La historia completa está en Proyectos." },
     color: "bg-[#FF6B7A]",
     logo: "/logos/cosmos-icon.jpeg",
     href: "#cosmos-pay",

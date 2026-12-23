@@ -138,8 +138,8 @@ export function HeroSection() {
 
           <p className="text-[#0C1220] text-[16px] md:text-[18px] font-medium leading-[28px] md:leading-[30px] max-w-xl">
             {t({
-              en: "I'm Leonardo Cagliero, based in Salta, Argentina. I build products across payments and games and grow developer communities. I founded Cosmos Pay and Argentina.dev, a network of tech communities. I have developed more than 35 apps, won awards at 8 international hackathons, and been a mentor and judge at more than 5. I also have about five years of experience in finance, payments, and logistics.",
-              es: "Soy Leonardo Cagliero, de Salta, Argentina. Desarrollo productos de pagos y juegos y hago crecer comunidades de desarrolladores. Fundé Cosmos Pay y Argentina.dev, una red de comunidades tecnológicas. Desarrollé más de 35 apps, recibí premios en 8 hackathons internacionales y fui mentor y jurado en más de 5. Tengo unos cinco años de experiencia en finanzas, pagos y logística.",
+              en: "I'm Leonardo Cagliero, based in Salta, Argentina. I build products across payments and games and grow developer communities. I co-founded Cosmos Pay and founded Argentina.dev, a network of tech communities. I have developed more than 35 apps, won awards at 8 international hackathons, and been a mentor and judge at more than 5. I also have about five years of experience in finance, payments, and logistics.",
+              es: "Soy Leonardo Cagliero, de Salta, Argentina. Desarrollo productos de pagos y juegos y hago crecer comunidades de desarrolladores. Cofundé Cosmos Pay y fundé Argentina.dev, una red de comunidades tecnológicas. Desarrollé más de 35 apps, recibí premios en 8 hackathons internacionales y fui mentor y jurado en más de 5. Tengo unos cinco años de experiencia en finanzas, pagos y logística.",
             })}
           </p>
 

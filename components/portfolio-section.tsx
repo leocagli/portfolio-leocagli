@@ -38,7 +38,7 @@ const projects: Project[] = [
     paragraphs: [
       { en: "A simpler way to move your digital world.", es: "Una forma más simple de mover tu mundo digital." },
       {
-        en: "Cosmos Pay is a crypto wallet and P2P marketplace for LatAm (USDT and USDC on Stellar). Started March 2025. Won US$10k at the Stellar Instawards, with no equity. Team of 2, with co-founder Emanuel Guzmán.",
+        en: "Cosmos Pay is a crypto wallet and P2P marketplace for LatAm (USDT and USDC on Stellar). Started March 2025. Won US$10k at the Stellar Instawards, with no equity. Team of 2, with my co-founder, Emanuel Guzmán.",
         es: "Cosmos Pay es una wallet cripto y un marketplace P2P para América Latina (USDT y USDC en Stellar). Empezó en marzo de 2025. Ganó US$10.000 en los Stellar Instawards, sin ceder equity. Somos un equipo de dos, con mi cofundador, Emanuel Guzmán.",
       },
       {
