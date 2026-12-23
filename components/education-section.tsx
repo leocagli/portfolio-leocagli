@@ -18,7 +18,7 @@ const education: Education[] = [
   {
     title: { en: "Bachelor's Degree in Business Administration", es: "Licenciatura en Administración de Empresas" },
     institution: "UCASAL",
-    period: { en: "Mar 2018 - 2027", es: "Mar. 2018 - 2027" },
+    period: "2021 - 2027",
     status: { en: "45/49 courses completed", es: "45 de 49 materias aprobadas" },
     inProgress: true,
   },
